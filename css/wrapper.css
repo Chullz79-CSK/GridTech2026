@@ -1,0 +1,62 @@
+/* GridTech 2026 wrapper styles (kept out of the page so the security policy can block inline styles). */
+  html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#f2f5f3}
+  #app{position:fixed;inset:0;width:100%;height:100%;height:100dvh;border:0;display:block;background:#f2f5f3}
+  .fallback{position:fixed;inset:auto 0 24px 0;text-align:center;font:600 14px/1.4 Arial,sans-serif;color:#5f6863;display:none}
+  .fallback a{color:#2e7440}
+  .fallback{z-index:400}
+/* Shared splash: same as the GridTech 2026 Event Registration app */
+/* Splash: verbatim from CSK's GridTech 2026 Splash Screen.html (registration app). Vars/footer scoped to .splashscr. */
+.splashscr{--deep:#f2f5f3;--accent:#0e7a43;--text2:#5b6b64;--muted:#6f7d77;--ease:cubic-bezier(.22,1,.36,1);font:500 15px/1.5 'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;letter-spacing:0;color:#13231c;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+.splashscr *{box-sizing:border-box}
+.gt-logo{display:block;background-repeat:no-repeat;background-position:center;background-size:contain;aspect-ratio:900/311}@supports not (aspect-ratio:1/1){.gt-logo{height:0;padding-bottom:34.56%}}
+.splashscr .ftw{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:12px;line-height:16px;color:var(--muted)}
+.splashscr .ftw .ft-by{margin-top:4px;color:var(--muted)}
+    .splashscr{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;overflow:hidden;
+      background:var(--deep);transition:opacity .5s var(--ease)}
+    .splashscr.out{opacity:0;pointer-events:none}
+    .sp-in{position:relative;z-index:1}
+    .sp-lw{position:relative}
+    .sp-glow{display:none}
+    .sp-line{position:relative;width:min(340px,86vw);height:auto;aspect-ratio:340/180;margin-bottom:16px;overflow:visible}
+    .sp-tw{fill:none;stroke:#7fa596;stroke-width:1;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;animation:spdraw 1s var(--ease) forwards}
+    .sp-tw.t1{animation-delay:.15s}.sp-tw.t2{animation-delay:.3s}
+    .sp-ins{fill:none;stroke:#c9d6d0;stroke-width:1.4;stroke-linecap:round;opacity:0;animation:spfade .3s ease .8s forwards}
+    .sp-cb{fill:none;stroke:#3d5a4f;stroke-width:1;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;animation:spdraw .7s ease-in-out .55s forwards}
+    .sp-cb.k1{animation-delay:.62s}.sp-cb.k2{animation-delay:.7s}
+    .sp-nd{fill:var(--accent);opacity:0;animation:spfade .3s ease .9s forwards}
+    .sp-pl{fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:.08 1;stroke-dashoffset:.08;opacity:0;animation:sppulse 1.2s ease-in-out 1.1s infinite}
+    .sp-pl.k1{animation-delay:1.3s}.sp-pl.k2{animation-delay:1.5s}
+    .sp-pl.f{stroke-width:1.6;animation-delay:1.85s}.sp-pl.f.k1{animation-delay:2.05s}.sp-pl.f.k2{animation-delay:2.25s}
+    .sp-logo{width:min(280px,76vw);margin:4px auto 0;opacity:0;transform:translateY(12px);animation:sprise .7s var(--ease) .9s forwards}
+    .sp-tl{margin-top:16px;font-size:15px;color:var(--text2);opacity:0;animation:spfadeup .6s var(--ease) 1.4s forwards}
+    .sp-dv{margin-top:4px;font-size:13px;color:var(--muted);opacity:0;animation:spfadeup .6s var(--ease) 1.5s forwards}
+    .sp-msg{margin-top:24px;font-size:13px;color:var(--muted);min-height:20px;opacity:0;animation:spfade .5s ease 1.7s forwards}
+    .sp-msg button{margin-top:12px}
+    .sp-ft{position:absolute;bottom:24px;left:0;right:0}
+    .sp-ft .ft-by{margin-top:0}
+    @keyframes spdraw{0%{opacity:0;stroke-dashoffset:1}2%{opacity:1}100%{opacity:1;stroke-dashoffset:0}}
+    @keyframes sppulse{0%{opacity:1;stroke-dashoffset:.08}100%{opacity:1;stroke-dashoffset:-1}}
+    @keyframes spfade{from{opacity:0}to{opacity:1}}
+    @keyframes spfadeup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    @keyframes sprise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+    @media (prefers-reduced-motion:reduce){.sp-tw,.sp-cb,.sp-ins,.sp-nd,.sp-logo,.sp-tl,.sp-dv,.sp-msg{animation:none;opacity:1;transform:none;stroke-dashoffset:0}.sp-pl{display:none}.step{animation:none}}
+  .splashscr{background:radial-gradient(500px 360px at 50% 30%,#dcefe4 0%,transparent 70%),linear-gradient(180deg,#f7f9f8 0%,#f2f5f3 55%,#e9f0ec 100%);transition:opacity .55s ease,transform .55s ease}
+  .splashscr.out{opacity:0;transform:scale(1.04);pointer-events:none}
+  .sp-glow{display:block;position:absolute;top:10px;left:50%;width:300px;height:150px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(22,149,90,.14),transparent);opacity:0;animation:spfade 1s ease 1s forwards}
+  .sp-tw{stroke:#2d8a58;stroke-width:1.05;animation:spdraw 1s ease-out forwards}
+  .sp-tw.t1{animation-delay:.15s}.sp-tw.t2{animation-delay:.3s}
+  .sp-ins{stroke:#0e7a43;stroke-width:1.5}
+  .sp-cb{stroke:#8fc9a8;stroke-width:1.1}
+  .sp-nd{fill:#16955a;filter:drop-shadow(0 0 3px rgba(22,149,90,.55))}
+  .sp-pl{stroke:#16955a;stroke-width:2.6;filter:drop-shadow(0 0 4px rgba(22,149,90,.55)) drop-shadow(0 0 10px rgba(61,220,151,.45));animation:sppulse 1.1s ease-in-out 1.1s infinite}
+  .sp-pl.k1{animation-delay:1.3s}.sp-pl.k2{animation-delay:1.5s}
+  .sp-pl.f{stroke-width:1.8;animation-duration:1.1s;animation-delay:1.85s}.sp-pl.f.k1{animation-delay:2.05s}.sp-pl.f.k2{animation-delay:2.25s}
+  .sp-logo{width:min(300px,80vw);margin:4px auto 0;transform:translateY(18px);animation:sprise .7s cubic-bezier(.2,.8,.2,1) .9s forwards}
+  .sp-tl{margin-top:16px;font-size:15px;font-style:italic;font-weight:600;color:#0e7a43}
+  .sp-dv{margin-top:6px;font:600 11px 'Plus Jakarta Sans',sans-serif;letter-spacing:2px;text-transform:uppercase;color:#5b6b64}
+  .sp-msg{margin-top:24px;font-size:12px;color:#6f7d77;min-height:16px}
+  .sp-ft{bottom:22px}
+  .sp-ft .ftw .ft-by{color:#0e7a43;font-weight:700}
+  @media (prefers-reduced-motion:reduce){.sp-glow{animation:none;opacity:1}}
+  .gt-logo{background-image:url(../logo.png)}
+  .noscript{color:#2e7440;text-align:center;font-family:Arial,sans-serif;margin-top:40vh}
