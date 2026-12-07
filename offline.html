@@ -189,6 +189,7 @@ h2{font-size:clamp(28px,3.2vw,40px);line-height:1.12;letter-spacing:-.03em;margi
 .rate:last-child{padding-bottom:0}
 .rate legend{float:left;padding:0;margin:0;font-weight:600;line-height:44px}
 .req{font-size:12px;font-weight:700;color:var(--green);background:var(--mint);border-radius:6px;padding:3px 8px;margin-left:8px;vertical-align:1px}
+.rate.miss legend{color:#b42318}.rate.miss .req{color:#b42318;background:#fdecea}.rate.miss .opts span{border-color:#e5a29b}
 .opts{float:right;display:flex;gap:6px}
 .opts label{position:relative}
 .opts input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
@@ -575,7 +576,7 @@ const FB_RATE=[['overall','Overall experience'],['programme','Programme and sess
 const fbOpts=(name,vals,req)=>`<div class="opts${vals.length<5?' wide':''}">${vals.map(v=>`<label><input type="radio" name="${name}" value="${v}"${req?' required':''}><span>${v}</span></label>`).join('')}</div>`;
 const fbHead=(n,t,d)=>`<div class="fbh"><span class="n">${n}</span><div><h2>${t}</h2><p class="muted">${d}</p></div></div>`;
 const fbPage=()=>pageHead('Event Survey &amp; Feedback','Tell us how GridTech 2026 went for you. Your ratings, comments and suggestions help us plan better conferences.')+`<section class="sec"><div class="wrap"><form class="fbf" id="fbf" novalidate>
-<div class="fbs">${fbHead(1,'Rate the conference','From 1 (poor) to 5 (excellent).')}${FB_RATE.map(([k,t],i)=>`<fieldset class="rate"><legend>${t}${i?'':'<span class="req">Required</span>'}</legend>${fbOpts(k,[1,2,3,4,5],!i)}</fieldset>`).join('')}<fieldset class="rate"><legend>Would you attend GridTech again?</legend>${fbOpts('again',['Yes','Maybe','No'])}</fieldset></div>
+<div class="fbs">${fbHead(1,'Rate the conference<span class="req">Required</span>','From 1 (poor) to 5 (excellent). All questions in this section are required.')}${FB_RATE.map(([k,t],i)=>`<fieldset class="rate"><legend>${t}</legend>${fbOpts(k,[1,2,3,4,5],1)}</fieldset>`).join('')}<fieldset class="rate"><legend>Would you attend GridTech again?</legend>${fbOpts('again',['Yes','Maybe','No'],1)}</fieldset></div>
 <div class="fbs">${fbHead(2,'Your comments','Share as much or as little as you like.')}<label class="fld">What did you find most valuable?<textarea name="valuable" rows="3" maxlength="2000"></textarea></label><label class="fld">Comments on your experience<textarea name="comments" rows="3" maxlength="2000"></textarea></label><label class="fld">Suggestions for future improvements<textarea name="suggestions" rows="3" maxlength="2000"></textarea></label></div>
 <div class="fbs">${fbHead(3,'About you','Optional. Leave blank to stay anonymous.')}<div class="g3"><label class="fld">Name<input name="name" maxlength="120" autocomplete="name"></label><label class="fld">Organisation<input name="org" maxlength="160" autocomplete="organization"></label><label class="fld">Email<input name="email" type="email" maxlength="160" autocomplete="email"></label></div></div>
 <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -584,8 +585,9 @@ const fbPage=()=>pageHead('Event Survey &amp; Feedback','Tell us how GridTech 20
 function bindFeedback(){
  const f=document.getElementById('fbf'),m=document.getElementById('fbmsg'),b=f.querySelector('button[type=submit]');
  const say=(t,err)=>{m.className='fbmsg'+(err?' err':'');m.textContent=t};
+ f.addEventListener('change',e=>{const r=e.target.closest('.rate');if(r)r.classList.remove('miss')});
  f.onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));
-  if(!d.overall){say('Please rate your overall experience before submitting.',1);f.querySelector('input[name=overall]').focus();return}
+  const miss=[...FB_RATE.map(r=>r[0]),'again'].filter(k=>!d[k]);f.querySelectorAll('.rate').forEach(x=>x.classList.toggle('miss',miss.includes(x.querySelector('input').name)));if(miss.length){say(miss.length===1?'Please answer the highlighted question in section 1.':'Please answer the '+miss.length+' highlighted questions in section 1.',1);f.querySelector('input[name='+miss[0]+']').focus();return}
   if(d.email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){say('Please check the email address, or leave it blank.',1);f.querySelector('input[name=email]').focus();return}
   const run=window.google&&google.script&&google.script.run;
   if(!run){say('Feedback can only be sent from the live portal at gridtech.com.my.',1);return}
