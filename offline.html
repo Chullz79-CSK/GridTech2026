@@ -139,6 +139,7 @@ h1 em{font-style:normal;color:var(--green)}
 .facts span{display:flex;gap:10px;align-items:center}
 .facts svg{width:22px;height:22px;flex:none;color:var(--green)}
 .row{display:flex;flex-wrap:wrap;gap:14px}
+@media(max-width:560px){.hero .row{display:grid;grid-template-columns:1fr;gap:12px}.hero .row .btn{justify-content:center}}
 /* quick links */
 .ql{position:relative;z-index:2;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px #103c3212;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:-34px}
 .ql a{display:block;text-align:center;padding:22px 14px;text-decoration:none;color:var(--ink)}
@@ -313,10 +314,9 @@ dialog::backdrop{background:#102c3099}
 footer{background:var(--deep);color:#fff;margin-top:40px;padding:30px 0}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px}footer small{color:#b8d9cd}
 /* responsive */
-@media(max-width:1080px){nav.menu{display:none}.burger{display:grid;place-items:center}.nav .reg{display:none}
+@media(max-width:1080px){nav.menu{display:none}.burger{display:grid;place-items:center}
  header.open nav.menu{display:flex;flex-direction:column;align-items:stretch;position:absolute;top:100%;left:0;right:0;background:#fff;padding:10px 4% 18px;box-shadow:0 14px 24px #0001;gap:0}
- header.open nav.menu a{padding:12px 0;border-bottom:1px solid var(--line)}header.open .mreg{display:inline-flex;margin-top:12px;justify-content:center}}
-.mreg{display:none}
+ header.open nav.menu a{padding:12px 0;border-bottom:1px solid var(--line)}}
 @media(max-width:900px){.ov{grid-template-columns:minmax(0,1fr)}.cards,.g3{grid-template-columns:minmax(0,1fr)}.people{grid-template-columns:repeat(2,minmax(0,1fr))}
  .ql{grid-template-columns:repeat(3,minmax(0,1fr))}.ql a:nth-child(4){border-left:0}.ql a:nth-child(n+4){border-top:1px solid var(--line)}}
 @media(max-width:700px){.hero .art{inset:0;opacity:.22}.hero .art:before{display:none}.hero .in{padding:40px 0 64px}.facts span+span{border:0;padding:0}
@@ -432,7 +432,6 @@ function hideSplash(){
 <header id="hdr"><div class="nav">
  <a class="brand" href="#home" target="_self" data-go="home"><img id="logo" alt="GridTech 2026"><span class="tnb"><img id="tnbLogo" alt="Tenaga Nasional Berhad"></span></a>
  <nav class="menu" id="menu" aria-label="Main"></nav>
- <a class="btn reg" id="regTop" href="#register" target="_self" data-go="register"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v3a3 3 0 0 0 0 6v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3a3 3 0 0 0 0-6z"/><path d="M14 5v14" stroke-dasharray="2 2"/></svg>Register now</a>
  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></header>
 <main id="main"></main>
@@ -472,18 +471,17 @@ const colors={'Plenary':'#64748b','Addresses & Awards':'#8a6a14','Networking':'#
 const ext=(url,label,cls='btn')=>url?`<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener">${label} ${arr}</a>`:`<p class="notice">${label}: link will be added soon.</p>`;
 document.getElementById('logo').src=A.logo||'';document.getElementById('tnbLogo').src=A.tnb||'';
 const pageHead=(t,d)=>`<section class="ph-head"><div class="swoosh"></div><div class="wrap" style="position:relative"><div class="eyebrow">GridTech 2026 · 10–11 December</div><h1>${t}</h1><p>${d}</p></div></section>`;
-const regBtn=(label,cls='btn')=>`<a class="${cls}" href="#register" target="_self" data-go="register">${label} ${arr}</a>`;
 
 function home(){
- const ql=[['agenda','cal','Programme','View the full conference schedule'],['vvip','star','VVIPs','Meet our distinguished guests and delegates'],['speakers','ppl','Speakers','Meet industry leaders and expert speakers'],['presentation','screen','Presentation','Explore technical papers and GITE innovations'],['venue','pin','Venue','Find your way to Leo Moggie Convention Centre'],['resources','doc','Resources','Access materials, slides and event information']];
+ const ql=[['agenda','cal','Agenda','View the full conference schedule'],['vvip','star','VVIPs','Meet our distinguished guests and delegates'],['speakers','ppl','Speakers','Meet industry leaders and expert speakers'],['presentation','screen','Presentation','Explore technical papers and GITE innovations'],['venue','pin','Venue','Find your way to Leo Moggie Convention Centre'],['resources','doc','Resources','Access materials, slides and event information']];
  const tiles=[['grid','tower','Grid<br>Modernisation'],['digital','chip','Digital &amp; AI<br>in Grid'],['energy','leaf','Energy<br>Transition']];
- const cards=[['programme','cal','Conference Programme','A 2-day programme featuring keynote addresses, technical forums, paper presentations and GITE innovation tracks.','View programme','agenda'],['speakers','ppl','Speakers','Hear from distinguished leaders, industry experts and technology innovators driving the future of the grid.','Meet the speakers','speakers'],['presentation','screen','Presentations','Technical paper presentations and GITE innovation showcases across four presentation tracks and two special tracks.','View presentations','presentation']];
+ const cards=[['programme','cal','Conference Agenda','A 2-day programme featuring keynote addresses, technical forums, paper presentations and GITE innovation tracks.','View agenda','agenda'],['speakers','ppl','Speakers','Hear from distinguished leaders, industry experts and technology innovators driving the future of the grid.','Meet the speakers','speakers'],['presentation','screen','Presentations','Technical paper presentations and GITE innovation showcases across four presentation tracks and two special tracks.','View presentations','presentation']];
  return `<section class="hero"><div class="art" style="background-image:url('${A.hero}')"></div><div class="swoosh"></div><div class="swoosh s2"></div><div class="wrap in"><div class="copy">
  <div class="eyebrow">GridTech 2026 Conference</div>
  <h1>Powering a Smarter, More Resilient Grid <em>for Malaysia</em></h1>
  <p class="lede">A platform for knowledge sharing, collaboration and innovation to accelerate grid modernisation and energy transition.</p>
  <div class="facts"><span>${ic('cal')}10–11 December 2026</span><span>${ic('pin')}Leo Moggie Convention Centre, TNB Platinum Campus, Bangsar</span></div>
- <div class="row">${regBtn('Register now')}<a class="btn o" href="#agenda" target="_self" data-go="agenda">Explore agenda ${arr}</a></div></div></div></section>
+ <div class="row">${ext(CFG.registrationUrl,'Event Registration')}${ext(CFG.eticketUrl,'Session Registration','btn o')}</div></div></div></section>
  <div class="wrap"><nav class="ql" aria-label="Quick links">${ql.map(([p,i,t,d])=>`<a href="#${p}" target="_self" data-go="${p}">${ic(i,1.6)}<b>${t}</b><small>${d}</small></a>`).join('')}</nav></div>
  <section class="sec"><div class="wrap"><div class="ov"><div><div class="eyebrow">Conference overview</div><h2>GridTech 2026</h2><p>The GridTech 2026 Conference brings together industry leaders, professionals and technology partners to explore innovations, share insights and chart the next chapter of a smarter, more resilient and sustainable grid for Malaysia.</p><a class="more" href="#agenda" target="_self" data-go="agenda">Learn more ${arr}</a></div>
  <div class="tiles">${tiles.map(([a,i,t])=>`<a class="tile" href="#agenda" target="_self" data-go="agenda" style="background-image:url('${A[a]}')"><div>${ic(i,1.6)}<span>${t}</span></div></a>`).join('')}</div></div>
@@ -568,7 +566,6 @@ const simple={
  presentation:()=>pageHead('Presentations','Meet the session chairmen and presenters of the four technical presentation tracks and the two GITE special tracks. Select a profile to read the full biography. All times are Malaysia Time (MYT).')+`<section class="sec" style="padding-top:30px;padding-bottom:10px"><div class="wrap"><nav class="trn" aria-label="Jump to a track">${TRK.map(t=>`<button type="button" data-jump="trk-${t[0]}">${esc(t[1])}</button>`).join('')}</nav></div></section>${TRK.map(trackSec).join('')}<section class="sec" style="padding-top:34px"><div class="wrap" style="text-align:center"><a class="btn o" href="#agenda" target="_self" data-go="agenda">See the full agenda and paper list ${arr}</a></div></section>`,
  venue:()=>pageHead('Venue','Leo Moggie Convention Centre (LMCC), TNB Platinum Campus, Bangsar, Kuala Lumpur.')+`<section class="sec"><div class="wrap"><div class="ov" style="align-items:start"><div><h2>Leo Moggie Convention Centre</h2><p>TNB Platinum Campus, Bangsar, Kuala Lumpur<br>10–11 December 2026</p><div class="box" style="margin:14px 0"><strong>Main Hall</strong><br>Presentation Tracks A and C · GITE Special Track I</div><div class="box"><strong>Hall 1</strong><br>Presentation Tracks B and D · GITE Special Track II</div><p><a href="https:\/\/www.google.com/maps/search/?api=1&query=Leo+Moggie+Convention+Centre+TNB+Platinum+Bangsar" target="_blank" rel="noopener">Open in Google Maps ↗</a></p></div><iframe class="map" title="Map of Leo Moggie Convention Centre" loading="lazy" src="https:\/\/maps.google.com/maps?q=Leo%20Moggie%20Convention%20Centre%20Bangsar&output=embed"></iframe></div></div></section>`,
  resources:()=>pageHead('Resources','Conference materials and downloads.')+`<section class="sec"><div class="wrap"><div class="g3"><div class="box"><div class="lead-k">Programme</div><h3>Conference Programme V16</h3><p class="muted">General agenda, event itineraries and technical paper details.</p>${ext(CFG.programmePdf,'Open programme PDF')}</div><div class="box"><div class="lead-k">Interactive</div><h3>Agenda explorer</h3><p class="muted">Search every session, paper and panellist.</p><a class="btn o" href="#agenda" target="_self" data-go="agenda">Open agenda ${arr}</a></div><div class="box"><div class="lead-k">After the event</div><h3>Presentation slides</h3><p class="muted">Slides will be added when approved for release.</p></div></div></div></section>`,
- register:()=>pageHead('Registration','GridTech 2026 has two types of registration, both handled by the GridTech event registration system.')+`<section class="sec"><div class="wrap"><div class="g3"><div class="box"><h3>1. Event registration</h3><p class="muted">Register as a delegate for GridTech 2026.</p>${ext(CFG.registrationUrl,'Open event registration')}</div><div class="box"><h3>2. Session registration</h3><p class="muted">Register for individual sessions and get your session e-ticket.</p>${ext(CFG.eticketUrl,'Open session registration')}</div></div><p class="muted">This portal does not collect participant data.</p></div></section>`
 };
 
 /* event survey and feedback: saved to the Feedback tab by submitFeedback() in Code.gs */
@@ -599,12 +596,12 @@ const main=document.getElementById('main'),menu=document.getElementById('menu'),
 const GS=window.google&&google.script&&google.script.history;
 function render(key,keepScroll){
  if(key==='exhibition')key='presentation';
- if(!PAGES[key]&&key!=='register'&&key!=='feedback')key='home';
- menu.innerHTML=Object.entries(PAGES).map(([k,v])=>`<a href="#${k}" target="_self" data-go="${k}" class="${k===key?'on':''}"${k===key?' aria-current="page"':''}>${v}</a>`).join('')+regBtn('Register now','btn mreg');
+ if(!PAGES[key]&&key!=='feedback')key='home';
+ menu.innerHTML=Object.entries(PAGES).map(([k,v])=>`<a href="#${k}" target="_self" data-go="${k}" class="${k===key?'on':''}"${k===key?' aria-current="page"':''}>${v}</a>`).join('');
  main.innerHTML=key==='home'?home():key==='agenda'?agendaPage():key==='speakers'?speakersPage():key==='feedback'?fbPage():simple[key]();
  if(key==='agenda')bindAgenda();if(key==='speakers')bindSpeakers();if(key==='presentation')bindPres();if(key==='feedback')bindFeedback();
  hdr.classList.remove('open');document.getElementById('burger').setAttribute('aria-expanded','false');
- document.title=(key==='home'?'':(PAGES[key]||(key==='feedback'?'Event Survey & Feedback':'Register'))+' | ')+'GridTech 2026';
+ document.title=(key==='home'?'':(PAGES[key]||(key==='feedback'?'Event Survey & Feedback':''))+' | ')+'GridTech 2026';
  if(!keepScroll)window.scrollTo(0,0);
  return key}
 function go(key){key=render(key);if(GS)google.script.history.push({page:key},{page:key});else history.replaceState(null,'','#'+key)}
