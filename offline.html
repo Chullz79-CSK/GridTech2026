@@ -221,6 +221,7 @@ mark{background:#fff0b8;color:inherit}
 .cap{text-align:center;margin:28px 0 0;font-size:12px;font-weight:700;letter-spacing:.42em;text-transform:uppercase;color:var(--green)}
 .cap:before,.cap:after{content:'–';margin:0 .9em;letter-spacing:0}
 .cer:first-of-type{padding-top:40px}
+.pres+.pres{border-top:1px solid var(--line);margin-top:34px;padding-top:30px}.pres h2{margin-top:0}
 @media(max-width:1280px) and (min-width:1081px){.brand span{display:none}nav.menu{gap:18px}}
 .cer .hd .eyebrow{text-align:center}
 @media(max-width:900px){.g,.gl.n4 .g{width:calc((100% - 36px)/3)}}
@@ -378,11 +379,12 @@ const I={
  tower:'<path d="M12 2 7 22M12 2l5 20M8.5 8h7M7.2 13h9.6M6 18h12M3.5 8h17M3.5 8v2M20.5 8v2"/>',
  chip:'<rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9.5 9.5h5v5h-5zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>',
  leaf:'<path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15"/><path d="M5 19 13 11"/>',
+ screen:'<rect x="2.5" y="3.5" width="19" height="12.5" rx="1.5"/><path d="M12 16v3.5M8 21l4-1.5 4 1.5M6.5 12.5l3.5-3.5 2.5 2.5 5-5"/>',
  star:'<path d="M12 2.8l2.8 5.7 6.3.9-4.55 4.45 1.07 6.25L12 17.15 6.38 20.1l1.07-6.25L2.9 9.4l6.3-.9z"/>',
  arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>'};
 const ic=(k,sw=1.8)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
 const arr=ic('arrow',2.2);
-const PAGES={home:'Home',agenda:'Agenda',vvip:'VVIPs & Delegates',speakers:'Speakers',exhibition:'Exhibition',venue:'Venue',resources:'Resources'};
+const PAGES={home:'Home',agenda:'Agenda',vvip:'VVIPs & Delegates',speakers:'Speakers',presentation:'Presentation',venue:'Venue',resources:'Resources'};
 const colors={'Plenary':'#64748b','Addresses & Awards':'#8a6a14','Networking':'#4f7366','Technical Forum':'#167a96','GITE Innovation':'#5f7d12','Presentation Track':'#087c48'};
 const ext=(url,label,cls='btn')=>url?`<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener">${label} ${arr}</a>`:`<p class="notice">${label}: link will be added soon.</p>`;
 document.getElementById('logo').src=A.logo||'';
@@ -390,9 +392,9 @@ const pageHead=(t,d)=>`<section class="ph-head"><div class="swoosh"></div><div c
 const regBtn=(label,cls='btn')=>`<a class="${cls}" href="#register" target="_self" data-go="register">${label} ${arr}</a>`;
 
 function home(){
- const ql=[['agenda','cal','Programme','View the full conference schedule'],['vvip','star','VVIPs','Meet our distinguished guests and delegates'],['speakers','ppl','Speakers','Meet industry leaders and expert speakers'],['exhibition','shop','Exhibition','Discover innovative solutions and technologies'],['venue','pin','Venue','Find your way to Leo Moggie Convention Centre'],['resources','doc','Resources','Access materials, slides and event information']];
+ const ql=[['agenda','cal','Programme','View the full conference schedule'],['vvip','star','VVIPs','Meet our distinguished guests and delegates'],['speakers','ppl','Speakers','Meet industry leaders and expert speakers'],['presentation','screen','Presentation','Explore technical papers and GITE innovations'],['venue','pin','Venue','Find your way to Leo Moggie Convention Centre'],['resources','doc','Resources','Access materials, slides and event information']];
  const tiles=[['grid','tower','Grid<br>Modernisation'],['digital','chip','Digital &amp; AI<br>in Grid'],['energy','leaf','Energy<br>Transition']];
- const cards=[['programme','cal','Conference Programme','A 2-day programme featuring keynote addresses, technical forums, paper presentations and GITE innovation tracks.','View programme','agenda'],['speakers','ppl','Speakers','Hear from distinguished leaders, industry experts and technology innovators driving the future of the grid.','Meet the speakers','speakers'],['exhibition','shop','Exhibition','Explore the latest solutions, technologies and services from participating exhibitors and partners.','View exhibitors','exhibition']];
+ const cards=[['programme','cal','Conference Programme','A 2-day programme featuring keynote addresses, technical forums, paper presentations and GITE innovation tracks.','View programme','agenda'],['speakers','ppl','Speakers','Hear from distinguished leaders, industry experts and technology innovators driving the future of the grid.','Meet the speakers','speakers'],['presentation','screen','Presentations','Technical paper presentations and GITE innovation showcases across four presentation tracks and two special tracks.','View presentations','presentation']];
  return `<section class="hero"><div class="art" style="background-image:url('${A.hero}')"></div><div class="swoosh"></div><div class="swoosh s2"></div><div class="wrap in"><div class="copy">
  <div class="eyebrow">GridTech 2026 Conference</div>
  <h1>Powering a Smarter, More Resilient Grid <em>for Malaysia</em></h1>
@@ -402,7 +404,7 @@ function home(){
  <div class="wrap"><nav class="ql" aria-label="Quick links">${ql.map(([p,i,t,d])=>`<a href="#${p}" target="_self" data-go="${p}">${ic(i,1.6)}<b>${t}</b><small>${d}</small></a>`).join('')}</nav></div>
  <section class="sec"><div class="wrap"><div class="ov"><div><div class="eyebrow">Conference overview</div><h2>GridTech 2026</h2><p>The GridTech 2026 Conference brings together industry leaders, professionals and technology partners to explore innovations, share insights and chart the next chapter of a smarter, more resilient and sustainable grid for Malaysia.</p><a class="more" href="#agenda" target="_self" data-go="agenda">Learn more ${arr}</a></div>
  <div class="tiles">${tiles.map(([a,i,t])=>`<a class="tile" href="#agenda" target="_self" data-go="agenda" style="background-image:url('${A[a]}')"><div>${ic(i,1.6)}<span>${t}</span></div></a>`).join('')}</div></div>
- <div class="cards" style="margin-top:44px">${cards.map(([a,i,t,d,l,p])=>`<article class="card"><div class="ph" style="background-image:url('${A[a]}')" role="img" aria-label="${t}"></div><div class="bd"><h3>${ic(i,1.7)}${t}</h3><p>${d}</p><a class="more" href="#${p}" target="_self" data-go="${p}">${l} ${arr}</a></div></article>`).join('')}</div>
+ <div class="cards" style="margin-top:44px">${cards.map(([a,i,t,d,l,p])=>`<article class="card"><div class="ph" style="background-image:url('${A[a]||A.programme}')${A[a]?'':';background-position:85% 50%'}" role="img" aria-label="${t}"></div><div class="bd"><h3>${ic(i,1.7)}${t}</h3><p>${d}</p><a class="more" href="#${p}" target="_self" data-go="${p}">${l} ${arr}</a></div></article>`).join('')}</div>
  <div class="venue"><div class="img" style="background-image:url('${A.programme}')"></div><div class="t"><div class="k">${ic('pin',2)}Venue</div><h2>Leo Moggie Convention Centre (LMCC)</h2><p style="margin:0 0 12px">TNB Platinum Campus, Bangsar, Kuala Lumpur. Main Hall and Hall 1 host the parallel tracks.</p><a class="more" href="#venue" target="_self" data-go="venue">View venue details ${arr}</a></div></div>
  </div></section>`;
 }
@@ -464,7 +466,8 @@ document.getElementById('bioX').onclick=()=>document.getElementById('bio').close
 
 const simple={
  vvip:()=>pageHead('VVIPs &amp; Honorary Delegates','Our distinguished guests at the Opening Ceremony and our honorary delegates for the MOA Document Exchange Ceremony.')+guestsHtml(),
- exhibition:()=>pageHead('Exhibition','Technology showcases and networking on both conference days.')+`<section class="sec"><div class="wrap"><div class="g3"><div class="box"><div class="lead-k">Day 1 · Thu 10 Dec</div><h3>10:30 – 11:00 MYT</h3>Networking break &amp; exhibition visit</div><div class="box"><div class="lead-k">Day 2 · Fri 11 Dec</div><h3>10:00 – 10:30 MYT</h3>Networking break &amp; exhibition visit</div><div class="box"><div class="lead-k">Exhibitors</div><h3>Directory coming soon</h3>The exhibitor list and booth layout will be published here.</div></div></div></section>`,
+ presentation:()=>{const grp=(cat,ttl,note)=>`<section class="pres"><h2>${ttl}</h2><p class="muted">${note}</p>${[0,1].map(d=>{const a=(agenda[d]||[]).filter(s=>s[2]===cat);return a.length?`<h3 class="dayh">${d?'Day 2 · Friday, 11 December':'Day 1 · Thursday, 10 December'}</h3>`+a.map(s=>session(s).replace('<details>','<details open>')).join(''):''}).join('')}</section>`;
+  return pageHead('Presentations','Technical paper presentations and GITE innovation showcases on both conference days. All times are Malaysia Time (MYT).')+`<section class="sec" style="padding-top:34px"><div class="wrap">${grp('Presentation Track','Technical paper presentations','Sessions 1–4: four presentation tracks, sixteen technical papers. Tracks A and C in Main Hall, B and D in Hall 1.')}${grp('GITE Innovation','GITE innovation presentations','Sessions 5–6: nine GITE Project Winners 2026 across two special tracks. Track I in Main Hall, Track II in Hall 1.')}<p style="margin-top:26px"><a class="btn o" href="#agenda" target="_self" data-go="agenda">See the full agenda ${arr}</a></p></div></section>`},
  venue:()=>pageHead('Venue','Leo Moggie Convention Centre (LMCC), TNB Platinum Campus, Bangsar, Kuala Lumpur.')+`<section class="sec"><div class="wrap"><div class="ov" style="align-items:start"><div><h2>Leo Moggie Convention Centre</h2><p>TNB Platinum Campus, Bangsar, Kuala Lumpur<br>10–11 December 2026</p><div class="box" style="margin:14px 0"><strong>Main Hall</strong><br>Presentation Tracks A and C · GITE Special Track I</div><div class="box"><strong>Hall 1</strong><br>Presentation Tracks B and D · GITE Special Track II</div><p><a href="https:\/\/www.google.com/maps/search/?api=1&query=Leo+Moggie+Convention+Centre+TNB+Platinum+Bangsar" target="_blank" rel="noopener">Open in Google Maps ↗</a></p></div><iframe class="map" title="Map of Leo Moggie Convention Centre" loading="lazy" src="https:\/\/maps.google.com/maps?q=Leo%20Moggie%20Convention%20Centre%20Bangsar&output=embed"></iframe></div></div></section>`,
  resources:()=>pageHead('Resources','Conference materials and downloads.')+`<section class="sec"><div class="wrap"><div class="g3"><div class="box"><div class="lead-k">Programme</div><h3>Conference Programme V16</h3><p class="muted">General agenda, event itineraries and technical paper details.</p>${ext(CFG.programmePdf,'Open programme PDF')}</div><div class="box"><div class="lead-k">Interactive</div><h3>Agenda explorer</h3><p class="muted">Search every session, paper and panellist.</p><a class="btn o" href="#agenda" target="_self" data-go="agenda">Open agenda ${arr}</a></div><div class="box"><div class="lead-k">After the event</div><h3>Presentation slides</h3><p class="muted">Slides will be added when approved for release.</p></div></div></div></section>`,
  register:()=>pageHead('Registration','GridTech 2026 has two types of registration, both handled by the GridTech event registration system.')+`<section class="sec"><div class="wrap"><div class="g3"><div class="box"><h3>1. Event registration</h3><p class="muted">Register as a delegate for GridTech 2026.</p>${ext(CFG.registrationUrl,'Open event registration')}</div><div class="box"><h3>2. Session registration</h3><p class="muted">Register for individual sessions and get your session e-ticket.</p>${ext(CFG.eticketUrl,'Open session registration')}</div></div><p class="muted">This portal does not collect participant data.</p></div></section>`
@@ -473,6 +476,7 @@ const simple={
 const main=document.getElementById('main'),menu=document.getElementById('menu'),hdr=document.getElementById('hdr');
 const GS=window.google&&google.script&&google.script.history;
 function render(key,keepScroll){
+ if(key==='exhibition')key='presentation';
  if(!PAGES[key]&&key!=='register')key='home';
  menu.innerHTML=Object.entries(PAGES).map(([k,v])=>`<a href="#${k}" target="_self" data-go="${k}" class="${k===key?'on':''}"${k===key?' aria-current="page"':''}>${v}</a>`).join('')+regBtn('Register now','btn mreg');
  main.innerHTML=key==='home'?home():key==='agenda'?agendaPage():key==='speakers'?speakersPage():simple[key]();
