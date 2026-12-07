@@ -202,17 +202,31 @@ mark{background:#fff0b8;color:inherit}
 .mod .pic{background:var(--deep)}.mod .pic b{color:#fff}
 .role{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-top:12px}
 .people h3{margin:4px 0;font-size:17px;line-height:1.25}.people p{margin:0 0 6px;color:var(--muted);font-size:14px}
-.guests{padding:0 0 38px}.guests+.guests,.lead-top{border-top:1px solid var(--line);padding-top:34px}
-.guests h2{font-size:clamp(24px,2.6vw,32px)}.guests .intro{margin:0;max-width:760px}.guests .org{font-weight:700;color:var(--deep)}
-.vip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px 22px;margin-top:24px}.vip.d4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.vip article{text-align:center}
-.arch{position:relative;aspect-ratio:5/6;border-radius:50% 50% 8px 8px/42% 42% 8px 8px;overflow:hidden;background:linear-gradient(170deg,#eef3f1,#cfd8d4);outline:1.5px solid #c9a45c;outline-offset:5px;margin:6px 6px 0;display:grid;place-items:center}
-.arch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
-.arch b{font-size:clamp(28px,3vw,42px);font-weight:800;color:var(--deep)}
-.vip h3{margin:18px 0 4px;font-size:17px;line-height:1.28}.vip p{margin:0;color:var(--muted);font-size:14px;line-height:1.45}
-.host{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:99px;background:#f6edda;color:#7a5a12;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
-@media(max-width:1080px){.vip{grid-template-columns:repeat(3,minmax(0,1fr))}.vip.d4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.vip,.vip.d4{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.vip h3{font-size:15px}.vip p{font-size:13px}.vip article:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 7px)}}
+.cer{position:relative;overflow:hidden;background:radial-gradient(120% 70% at 50% 0,#17533f 0,#0e3a2d 50%,#0a2a21 100%);color:#f4ecd9;padding:54px 0 58px}
+.cer:before{content:'';position:absolute;inset:14px;border:1px solid #c9a45c4d;pointer-events:none}
+.cer+.cer{border-top:1px solid #c9a45c59}
+.cer .hd{text-align:center;max-width:760px;margin:0 auto 34px}
+.cer .kick{font-size:12px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:#d8b46a}
+.cer h2{font-family:Georgia,'Times New Roman',serif;font-weight:700;color:#fbf4e2;font-size:clamp(30px,4vw,44px);letter-spacing:-.01em;line-height:1.1;margin:10px 0 0}
+.cer h2 em{font-weight:400}
+.rule{display:flex;align-items:center;gap:12px;margin:16px auto 0;width:min(320px,70%)}.rule:before,.rule:after{content:'';flex:1;height:1px;background:#c9a45c99}.rule i{width:7px;height:7px;background:#d8b46a;transform:rotate(45deg)}
+.cer .sub{color:#d3e2da;margin:14px 0 0;font-size:15px}.cer .org{display:block;font-family:Georgia,'Times New Roman',serif;font-style:italic;color:#fbf4e2;font-size:18px;margin-top:4px}
+.gl{display:flex;flex-wrap:wrap;justify-content:center;gap:34px 30px}.gl+.rule{margin:38px auto}
+.g{width:196px;text-align:center}.g.t1{width:232px}
+.g .arch{position:relative;aspect-ratio:5/6;border-radius:50% 50% 6px 6px/42% 42% 6px 6px;overflow:hidden;background:#dfe5e2;outline:1px solid #c9a45c;outline-offset:5px;margin:6px;display:grid;place-items:center}
+.g .arch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.g .arch b{font-size:34px;font-weight:800;color:var(--deep)}
+.g .gk{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#d8b46a;margin-top:18px}
+.g h3{font-family:Georgia,'Times New Roman',serif;font-size:18px;line-height:1.25;color:#fff;margin:6px 0 5px}.g.t1 h3{font-size:20px}
+.g p{margin:0;font-size:13.5px;color:#c6d6ce;line-height:1.45}
+.g.hostc .arch{outline:2px solid #d8b46a}.g.hostc .gk{display:inline-block;background:#d8b46a;color:#0e3a2d;padding:3px 10px;border-radius:99px}
+.lead-top{padding-top:6px}
+@media(max-width:640px){.cer{padding:40px 0 34px}.cer .wrap{width:86%}.cer:before{inset:8px}.cer .hd{margin-bottom:18px}
+.gl{flex-direction:column;flex-wrap:nowrap;gap:0}.gl+.rule{margin:6px auto 10px}
+.g,.g.t1{width:100%;display:grid;grid-template-columns:78px minmax(0,1fr);gap:4px 18px;align-items:center;text-align:left;padding:14px 4px;border-bottom:1px solid #c9a45c2e}
+.g.t1{grid-template-columns:96px minmax(0,1fr)}.gl .g:last-child{border-bottom:0}
+.g .arch{margin:5px;outline-offset:4px}.g .gk{margin-top:0;font-size:10px}.g.hostc .gk{padding:2px 8px}
+.g h3,.g.t1 h3{font-size:16px;margin:3px 0 3px}.g p{font-size:13px}}
 .linkbtn{border:0;background:none;color:var(--green);font-weight:700;padding:8px 0;cursor:pointer;text-decoration:underline;text-underline-offset:4px;min-height:40px}
 dialog{border:1px solid var(--line);border-radius:16px;padding:30px;max-width:560px;width:calc(100% - 32px);color:var(--ink)}
 dialog::backdrop{background:#102c3099}
@@ -429,15 +443,16 @@ function bindAgenda(){results();
 
 /* speakers */
 const initials=n=>{const w=n.split(' ').filter(x=>!/^(Ir\.|Ts\.|Dr\.|Mr\.|Ms\.|Md\.|Puan|Tn\.|Hj\.|Prof\.|YBhg\.|Dato’|Dato'|Sri)$/.test(x));return ((w[0]||' ')[0]+((w[1]||' ')[0])).trim().toUpperCase()};
-const GUESTS={vvip:[
- ["YBhg. Dato’ Sri Haji Mad Zaidi bin Mohd Karli","Secretary-General of PETRA","vvip1"],
- ["Dato’ Sri Ir. Ts. Shamsul bin Ahmad","President/CEO of TNB","vvip2"],
- ["Dato’ Ir. Muhammad Nazri bin Pazil","Senior Chief Strategy, Regulatory & Sustainability Officer of TNB","vvip3"],
- ["Ir. Mahathir Nor bin Ismail","Senior Chief Network Officer of TNB","vvip4"],
- ["Dato’ Ir. Hasmarizal bin Hassan","Chief Grid Officer of TNB","vvip5","Event host"]],
- del:[["Mr. Yang Wenyu","Deputy General Manager","del1"],["Mr. Zhang Wei","Manager, Malaysian Branch","del2"],["Mr. Zhang Jia","Technical Manager","del3"],["Ms. Liao Zhongjun","Business Manager","del4"]]};
-const guestCard=g=>`<article><div class="arch">${A[g[2]]?`<img src="${A[g[2]]}" alt="Portrait of ${esc(g[0])}" loading="lazy">`:`<b aria-hidden="true">${esc(initials(g[0]))}</b>`}</div><h3>${esc(g[0])}</h3><p>${esc(g[1])}</p>${g[3]?`<span class="host">${esc(g[3])}</span>`:''}</article>`;
-const guestsHtml=()=>`<section class="guests" id="vvip"><div class="eyebrow">Opening Ceremony · Day 1, Thu 10 Dec</div><h2>Distinguished guests</h2><div class="vip">${GUESTS.vvip.map(guestCard).join('')}</div></section><section class="guests" id="delegates"><div class="eyebrow">MOA Document Exchange Ceremony · Day 1, 10:00 MYT</div><h2>Honorary delegates</h2><p class="intro muted">With our warmest welcome to our delegates from <span class="org">China Electric Power Equipment and Technology Co., Ltd. (SGCC-CET)</span>.</p><div class="vip d4">${GUESTS.del.map(guestCard).join('')}</div></section>`;
+const GUESTS={t1:[
+ ["YBhg. Dato’ Sri Haji Mad Zaidi bin Mohd Karli","Secretary-General of PETRA","vvip1","Keynote Address"],
+ ["Dato’ Sri Ir. Ts. Shamsul bin Ahmad","President/CEO of TNB","vvip2","Opening Speech"]],
+ t2:[["Dato’ Ir. Muhammad Nazri bin Pazil","Senior Chief Strategy, Regulatory & Sustainability Officer of TNB","vvip3","Distinguished Guest"],
+ ["Ir. Mahathir Nor bin Ismail","Senior Chief Network Officer of TNB","vvip4","Distinguished Guest"],
+ ["Dato’ Ir. Hasmarizal bin Hassan","Chief Grid Officer of TNB","vvip5","Event Host","hostc"]],
+ del:[["Mr. Yang Wenyu","Deputy General Manager","del1","SGCC-CET"],["Mr. Zhang Wei","Manager, Malaysian Branch","del2","SGCC-CET"],["Mr. Zhang Jia","Technical Manager","del3","SGCC-CET"],["Ms. Liao Zhongjun","Business Manager","del4","SGCC-CET"]]};
+const guestCard=(g,c)=>`<article class="g ${c||''} ${g[4]||''}"><div class="arch">${A[g[2]]?`<img src="${A[g[2]]}" alt="Portrait of ${esc(g[0])}" loading="lazy">`:`<b aria-hidden="true">${esc(initials(g[0]))}</b>`}</div><div><div class="gk">${esc(g[3])}</div><h3>${esc(g[0])}</h3><p>${esc(g[1])}</p></div></article>`;
+const RULE='<div class="rule" aria-hidden="true"><i></i></div>';
+const guestsHtml=()=>`<section class="cer" id="vvip" aria-labelledby="vvipH"><div class="wrap"><div class="hd"><div class="kick">Opening Ceremony</div><h2 id="vvipH">Distinguished <em>Guests</em></h2>${RULE}<p class="sub">Thursday, 10 December 2026 · 08:45 MYT</p></div><div class="gl">${GUESTS.t1.map(g=>guestCard(g,'t1')).join('')}</div>${RULE}<div class="gl">${GUESTS.t2.map(g=>guestCard(g)).join('')}</div></div></section><section class="cer" id="delegates" aria-labelledby="delH"><div class="wrap"><div class="hd"><div class="kick">MOA Document Exchange Ceremony</div><h2 id="delH">Honorary <em>Delegates</em></h2>${RULE}<p class="sub">With our warmest welcome to our delegates from<span class="org">China Electric Power Equipment and Technology Co., Ltd. (SGCC-CET)</span></p></div><div class="gl">${GUESTS.del.map(g=>guestCard(g)).join('')}</div></div></section>`;
 let people=[];
 function speakersPage(){
  const adds=(agenda[0]||[]).filter(s=>/Welcoming Speech|Opening Speech|Keynote Address/.test(s[3]));
@@ -445,7 +460,7 @@ function speakersPage(){
  const panels=Object.keys(forums).filter(k=>/^F/.test(k)).sort().map(id=>{const info=forumInfo[id]||['Technical Forum',''];
   return `<section class="forum"><div class="eyebrow">Technical Forum ${esc(id.slice(1))}</div><h2>${esc(info[0])}</h2><div class="muted">${esc(info[1])}</div><div class="people">${forums[id].map((p,i)=>{const m=String(p).match(/^(.*) \(([^()]*)\)$/);const name=m?m[1]:p,org=m?m[2]:'';const pr=speakerProfiles[name]||{};const role=i?'Panellist':'Moderator';const k=people.push({name,org,role,forum:info[0],...pr})-1;
    return `<article class="${i?'':'mod'}"><div class="pic">${pr.photo?`<img src="${esc(pr.photo)}" alt="${esc(name)}" loading="lazy">`:`<b aria-hidden="true">${esc(initials(name))}</b>`}</div><div class="role">${role}</div><h3>${esc(name)}</h3><p>${pr.designation?esc(pr.designation)+'<br>':''}${esc(org)}</p><button type="button" class="linkbtn" data-bio="${k}">View biography →</button></article>`}).join('')}</div></section>`}).join('');
- return pageHead('Speakers &amp; Panellists','Meet the industry leaders, technical experts and innovators shaping the future of the grid.')+`<section class="sec" style="padding-top:40px"><div class="wrap">${guestsHtml()}<div class="lead-top"><h2 style="margin-top:0">Leadership addresses</h2><div class="g3">${adds.map(s=>`<div class="box"><div class="lead-k">${esc(s[3])}</div><h3 style="margin:8px 0 6px;font-size:17px">${esc(s[4])}</h3><div class="muted">Day 1 · ${esc(s[0])} MYT</div></div>`).join('')}</div></div>${panels}</div></section>`}
+ return pageHead('Speakers &amp; Panellists','Meet the industry leaders, technical experts and innovators shaping the future of the grid.')+guestsHtml()+`<section class="sec" style="padding-top:40px"><div class="wrap"><div class="lead-top"><h2 style="margin-top:0">Leadership addresses</h2><div class="g3">${adds.map(s=>`<div class="box"><div class="lead-k">${esc(s[3])}</div><h3 style="margin:8px 0 6px;font-size:17px">${esc(s[4])}</h3><div class="muted">Day 1 · ${esc(s[0])} MYT</div></div>`).join('')}</div></div>${panels}</div></section>`}
 function bindSpeakers(){const dlg=document.getElementById('bio');document.querySelectorAll('[data-bio]').forEach(b=>b.onclick=()=>{const p=people[+b.dataset.bio];document.getElementById('bioBody').innerHTML=`<div class="lead-k">${esc(p.role)}${p.org?' · '+esc(p.org):''}</div><h2 id="bioName" style="margin:10px 0">${esc(p.name)}</h2>${p.designation?`<p class="muted" style="margin-top:0">${esc(p.designation)}</p>`:''}<p>${esc(p.bio||'Professional biography pending confirmation from the organiser.')}</p><h3>Conference participation</h3><p>${esc(p.forum)}</p>`;dlg.showModal?dlg.showModal():dlg.setAttribute('open','')})}
 document.getElementById('bioX').onclick=()=>document.getElementById('bio').close();
 
