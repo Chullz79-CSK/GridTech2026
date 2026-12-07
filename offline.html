@@ -383,7 +383,7 @@ const I={
  arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>'};
 const ic=(k,sw=1.8)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
 const arr=ic('arrow',2.2);
-const PAGES={home:'Home',agenda:'Agenda',speakers:'Speakers',vvip:'VVIPs & Delegates',exhibition:'Exhibition',venue:'Venue',resources:'Resources'};
+const PAGES={home:'Home',agenda:'Agenda',vvip:'VVIPs & Delegates',speakers:'Speakers',exhibition:'Exhibition',venue:'Venue',resources:'Resources'};
 const colors={'Plenary':'#64748b','Addresses & Awards':'#8a6a14','Networking':'#4f7366','Technical Forum':'#167a96','GITE Innovation':'#5f7d12','Presentation Track':'#087c48'};
 const ext=(url,label,cls='btn')=>url?`<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener">${label} ${arr}</a>`:`<p class="notice">${label}: link will be added soon.</p>`;
 document.getElementById('logo').src=A.logo||'';
