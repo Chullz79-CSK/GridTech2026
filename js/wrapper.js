@@ -2,7 +2,7 @@
   var EXEC_URL = 'https://script.google.com/macros/s/AKfycbyFdHqrTxq-Os7bj5obK4zd7gYNUDIF13L2lwDVPQ2RKc1lL1HT7z6gBWg1HrvO0NPLLg/exec';
   // ============================================================================
 
-  // Pass ?page=agenda (speakers, exhibition, venue, resources, register) through to the app.
+  // Pass ?page=agenda (speakers, vvip, exhibition, venue, resources, register) through to the app.
   var page = new URLSearchParams(location.search).get('page') || location.hash.replace('#','');
   var src = EXEC_URL + (/^[a-z]+$/.test(page || '') ? (EXEC_URL.indexOf('?') < 0 ? '?' : '&') + 'page=' + page : '');
   var frame = document.getElementById('app');
