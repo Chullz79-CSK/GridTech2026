@@ -138,7 +138,7 @@ h1 em{font-style:normal;color:var(--green)}
 .facts svg{width:22px;height:22px;flex:none;color:var(--green)}
 .row{display:flex;flex-wrap:wrap;gap:14px}
 /* quick links */
-.ql{position:relative;z-index:2;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px #103c3212;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:-34px}
+.ql{position:relative;z-index:2;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px #103c3212;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:-34px}
 .ql a{display:block;text-align:center;padding:22px 14px;text-decoration:none;color:var(--ink)}
 .ql a+a{border-left:1px solid var(--line)}.ql a:hover{background:var(--mint2)}
 .ql svg{width:36px;height:36px;color:var(--green)}.ql b{display:block;font-size:17px;margin:6px 0 2px}.ql small{display:block;color:var(--muted);font-size:13px;line-height:1.4}
@@ -379,6 +379,7 @@ const I={
  tower:'<path d="M12 2 7 22M12 2l5 20M8.5 8h7M7.2 13h9.6M6 18h12M3.5 8h17M3.5 8v2M20.5 8v2"/>',
  chip:'<rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9.5 9.5h5v5h-5zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>',
  leaf:'<path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15"/><path d="M5 19 13 11"/>',
+ star:'<path d="M12 2.8l2.8 5.7 6.3.9-4.55 4.45 1.07 6.25L12 17.15 6.38 20.1l1.07-6.25L2.9 9.4l6.3-.9z"/>',
  arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>'};
 const ic=(k,sw=1.8)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
 const arr=ic('arrow',2.2);
@@ -390,7 +391,7 @@ const pageHead=(t,d)=>`<section class="ph-head"><div class="swoosh"></div><div c
 const regBtn=(label,cls='btn')=>`<a class="${cls}" href="#register" target="_self" data-go="register">${label} ${arr}</a>`;
 
 function home(){
- const ql=[['agenda','cal','Programme','View the full conference schedule'],['speakers','ppl','Speakers','Meet industry leaders and expert speakers'],['exhibition','shop','Exhibition','Discover innovative solutions and technologies'],['venue','pin','Venue','Find your way to Leo Moggie Convention Centre'],['resources','doc','Resources','Access materials, slides and event information']];
+ const ql=[['agenda','cal','Programme','View the full conference schedule'],['vvip','star','VVIPs','Meet our distinguished guests and delegates'],['speakers','ppl','Speakers','Meet industry leaders and expert speakers'],['exhibition','shop','Exhibition','Discover innovative solutions and technologies'],['venue','pin','Venue','Find your way to Leo Moggie Convention Centre'],['resources','doc','Resources','Access materials, slides and event information']];
  const tiles=[['grid','tower','Grid<br>Modernisation'],['digital','chip','Digital &amp; AI<br>in Grid'],['energy','leaf','Energy<br>Transition']];
  const cards=[['programme','cal','Conference Programme','A 2-day programme featuring keynote addresses, technical forums, paper presentations and GITE innovation tracks.','View programme','agenda'],['speakers','ppl','Speakers','Hear from distinguished leaders, industry experts and technology innovators driving the future of the grid.','Meet the speakers','speakers'],['exhibition','shop','Exhibition','Explore the latest solutions, technologies and services from participating exhibitors and partners.','View exhibitors','exhibition']];
  return `<section class="hero"><div class="art" style="background-image:url('${A.hero}')"></div><div class="swoosh"></div><div class="swoosh s2"></div><div class="wrap in"><div class="copy">
