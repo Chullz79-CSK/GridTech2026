@@ -169,6 +169,48 @@ h2{font-size:clamp(28px,3.2vw,40px);line-height:1.12;letter-spacing:-.03em;margi
 .venue .t{position:relative;margin-left:52%;padding:36px 40px 36px 0}
 .venue .k{display:flex;gap:8px;align-items:center;font-weight:700;color:var(--green)}.venue .k svg{width:22px;height:22px}
 .venue h2{font-size:clamp(24px,2.4vw,32px)}
+/* venue + survey/feedback pair: side by side on desktop, stacked below 1000px */
+.vf{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin-top:26px}
+.vf .venue{margin-top:0}
+.fb{position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(150deg,var(--mint2) 35%,var(--mint));border:1px solid var(--line);padding:34px 34px 32px;display:flex;flex-direction:column;align-items:flex-start}
+.fb>*{position:relative}
+.fb .k{display:flex;gap:8px;align-items:center;font-weight:700;color:var(--green)}.fb .k svg{width:22px;height:22px}
+.fb h2{font-size:clamp(24px,2.4vw,32px);margin:8px 0 10px}
+.fb p{margin:0 0 14px}
+.fb ul{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:8px;font-size:15px;font-weight:600;color:var(--deep)}
+.fb li{display:flex;gap:10px;align-items:center}.fb li svg{width:20px;height:20px;flex:none;color:var(--green)}
+.fb .btn{margin-top:auto}
+/* feedback page */
+.fbf{max-width:880px;display:grid;gap:22px}
+.fbs{border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 4px 18px #103c320a;padding:26px 28px}
+.fbh{display:flex;gap:14px;align-items:flex-start;margin-bottom:8px}.fbh h2{font-size:22px;letter-spacing:-.02em;margin:3px 0 2px}.fbh p{margin:0;font-size:14px}
+.fbh .n{flex:none;width:36px;height:36px;border-radius:9px;background:var(--mint);color:var(--green);font-weight:800;display:grid;place-items:center}
+.rate{display:flow-root;border:0;box-shadow:inset 0 1px 0 var(--line);margin:0;padding:12px 0;min-width:0}
+.rate:last-child{padding-bottom:0}
+.rate legend{float:left;padding:0;margin:0;font-weight:600;line-height:44px}
+.req{font-size:12px;font-weight:700;color:var(--green);background:var(--mint);border-radius:6px;padding:3px 8px;margin-left:8px;vertical-align:1px}
+.opts{float:right;display:flex;gap:6px}
+.opts label{position:relative}
+.opts input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.opts span{display:grid;place-items:center;min-width:46px;height:44px;padding:0 12px;border:1px solid #b9cfc6;border-radius:9px;background:#fff;font-weight:700;color:var(--deep)}
+.opts label:hover span{background:var(--mint2)}
+.opts input:checked+span{background:var(--green);border-color:var(--green);color:#fff}
+.opts input:focus-visible+span{outline:3px solid #00a9bb;outline-offset:2px}
+.fbf input,.fbf textarea{scroll-margin-top:110px}
+.scale{display:flex;justify-content:flex-end;gap:8px;font-size:13px;color:var(--muted);margin:0 0 2px}
+.fld{display:block;font-weight:600;margin-top:16px}
+.fld textarea,.fld input{display:block;width:100%;margin-top:6px;padding:10px 12px;border:1px solid #b9cfc6;border-radius:9px;background:#fff;font:inherit;font-weight:400;color:var(--ink)}
+.fld textarea{resize:vertical;min-height:96px}.fld input{min-height:44px}
+.fbs .g3{gap:16px;margin-top:16px}.fbs .g3 .fld{margin-top:0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.fbgo{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+.fbgo .btn{min-height:50px;padding:12px 28px;font-size:17px}
+.btn:disabled{opacity:.6;cursor:wait}
+.fbmsg{margin:0;font-weight:600;color:var(--deep)}.fbmsg.err{color:#b42318}
+.fbdone{max-width:880px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(150deg,var(--mint2) 35%,var(--mint));padding:40px 36px}
+.fbdone>svg{width:46px;height:46px;color:var(--green)}.fbdone h2{margin:12px 0 8px}.fbdone p{margin:0 0 20px;max-width:560px}
+@media(max-width:700px){.fbs{padding:22px 18px}.rate legend{float:none;line-height:1.4;padding-top:4px;margin-bottom:10px}.opts{float:none}.opts label{flex:1}.opts span{min-width:0}.scale{justify-content:space-between}}
+@media(min-width:1001px){.vf{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}.vf .venue{min-height:100%}.vf .venue .img{inset:0 50% 0 0}.vf .venue .t{margin-left:47%;padding:34px 34px 34px 0}}
 /* inner pages */
 .ph-head{background:linear-gradient(110deg,#f3fbf8 45%,#dff4ec);padding:44px 0 40px;position:relative;overflow:hidden}
 .ph-head h1{font-size:clamp(32px,4vw,50px);margin:12px 0 8px}.ph-head p{margin:0;max-width:680px;color:#2c4038}
@@ -279,7 +321,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px}
 @media(max-width:700px){.hero .art{inset:0;opacity:.22}.hero .art:before{display:none}.hero .in{padding:40px 0 64px}.facts span+span{border:0;padding:0}
  .brand span{display:none}.ql{grid-template-columns:repeat(2,minmax(0,1fr))}.ql a{border-left:0!important;border-top:1px solid var(--line)}.ql a:first-child{border-top:0}.ql a:nth-child(2){border-top:0}
  .tiles{flex-direction:column;gap:10px}.tile{flex:none;margin:0;height:150px;clip-path:none;border-radius:12px}.ph-head .swoosh{display:none}.tile div{left:20px}
- .venue{flex-direction:column;align-items:stretch}.venue .img{position:relative;inset:auto;height:180px}.venue .img:after{background:linear-gradient(180deg,#0000 50%,#f2faf7)}.venue .t{margin:0;padding:6px 22px 26px}
+ .venue{flex-direction:column;align-items:stretch}.venue .img{position:relative;inset:auto;height:180px}.venue .img:after{background:linear-gradient(180deg,#0000 50%,#f2faf7)}.venue .t{margin:0;padding:6px 22px 26px}.fb{padding:26px 22px}
  .session{grid-template-columns:minmax(0,1fr)}.session .time{padding:8px 16px}.sec{padding:44px 0}}
 @media(max-width:440px){.people{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}.people h3{font-size:15px}}
 @media print{header,footer,.toolbar,.btn,.tabs{display:none!important}.session{break-inside:avoid}}
@@ -419,6 +461,8 @@ const I={
  leaf:'<path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15"/><path d="M5 19 13 11"/>',
  screen:'<rect x="2.5" y="3.5" width="19" height="12.5" rx="1.5"/><path d="M12 16v3.5M8 21l4-1.5 4 1.5M6.5 12.5l3.5-3.5 2.5 2.5 5-5"/>',
  star:'<path d="M12 2.8l2.8 5.7 6.3.9-4.55 4.45 1.07 6.25L12 17.15 6.38 20.1l1.07-6.25L2.9 9.4l6.3-.9z"/>',
+ chat:'<path d="M20.5 11.5a8 8 0 0 1-11.7 7.1L3.5 20l1.4-5A8 8 0 1 1 20.5 11.5z"/><path d="M8.5 10h7M8.5 13.5h4.5"/>',
+ check:'<circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.8 2.7L16 9.6"/>',
  arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>'};
 const ic=(k,sw=1.8)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
 const arr=ic('arrow',2.2);
@@ -443,7 +487,9 @@ function home(){
  <section class="sec"><div class="wrap"><div class="ov"><div><div class="eyebrow">Conference overview</div><h2>GridTech 2026</h2><p>The GridTech 2026 Conference brings together industry leaders, professionals and technology partners to explore innovations, share insights and chart the next chapter of a smarter, more resilient and sustainable grid for Malaysia.</p><a class="more" href="#agenda" target="_self" data-go="agenda">Learn more ${arr}</a></div>
  <div class="tiles">${tiles.map(([a,i,t])=>`<a class="tile" href="#agenda" target="_self" data-go="agenda" style="background-image:url('${A[a]}')"><div>${ic(i,1.6)}<span>${t}</span></div></a>`).join('')}</div></div>
  <div class="cards" style="margin-top:44px">${cards.map(([a,i,t,d,l,p])=>`<article class="card"><div class="ph" style="background-image:url('${A[a]||A.programme}')${A[a]?'':';background-position:85% 50%'}" role="img" aria-label="${t}"></div><div class="bd"><h3>${ic(i,1.7)}${t}</h3><p>${d}</p><a class="more" href="#${p}" target="_self" data-go="${p}">${l} ${arr}</a></div></article>`).join('')}</div>
+ <div class="vf">
  <div class="venue"><div class="img" style="background-image:url('${A.programme}')"></div><div class="t"><div class="k">${ic('pin',2)}Venue</div><h2>Leo Moggie Convention Centre (LMCC)</h2><p style="margin:0 0 12px">TNB Platinum Campus, Bangsar, Kuala Lumpur. Main Hall and Hall 1 host the parallel tracks.</p><a class="more" href="#venue" target="_self" data-go="venue">View venue details ${arr}</a></div></div>
+ <div class="fb"><div class="k">${ic('chat',2)}Have your say</div><h2>Event Survey &amp; Feedback</h2><p>Tell us about your GridTech 2026 experience. Your feedback, comments and suggestions help us improve future conferences.</p><ul>${['Complete the event survey','Share your comments','Suggest future improvements'].map(t=>`<li>${ic('check',2)}${t}</li>`).join('')}</ul><a class="btn" href="#feedback" target="_self" data-go="feedback">Submit Feedback ${arr}</a></div></div>
  </div></section>`;
 }
 
@@ -524,16 +570,39 @@ const simple={
  register:()=>pageHead('Registration','GridTech 2026 has two types of registration, both handled by the GridTech event registration system.')+`<section class="sec"><div class="wrap"><div class="g3"><div class="box"><h3>1. Event registration</h3><p class="muted">Register as a delegate for GridTech 2026.</p>${ext(CFG.registrationUrl,'Open event registration')}</div><div class="box"><h3>2. Session registration</h3><p class="muted">Register for individual sessions and get your session e-ticket.</p>${ext(CFG.eticketUrl,'Open session registration')}</div></div><p class="muted">This portal does not collect participant data.</p></div></section>`
 };
 
+/* event survey and feedback: saved to the Feedback tab by submitFeedback() in Code.gs */
+const FB_RATE=[['overall','Overall experience'],['programme','Programme and sessions'],['speakers','Speakers and presenters'],['venue','Venue and facilities'],['organising','Organisation and registration']];
+const fbOpts=(name,vals,req)=>`<div class="opts${vals.length<5?' wide':''}">${vals.map(v=>`<label><input type="radio" name="${name}" value="${v}"${req?' required':''}><span>${v}</span></label>`).join('')}</div>`;
+const fbHead=(n,t,d)=>`<div class="fbh"><span class="n">${n}</span><div><h2>${t}</h2><p class="muted">${d}</p></div></div>`;
+const fbPage=()=>pageHead('Event Survey &amp; Feedback','Tell us how GridTech 2026 went for you. Your ratings, comments and suggestions help us plan better conferences.')+`<section class="sec"><div class="wrap"><form class="fbf" id="fbf" novalidate>
+<div class="fbs">${fbHead(1,'Rate the conference','From 1 (poor) to 5 (excellent).')}${FB_RATE.map(([k,t],i)=>`<fieldset class="rate"><legend>${t}${i?'':'<span class="req">Required</span>'}</legend>${fbOpts(k,[1,2,3,4,5],!i)}</fieldset>`).join('')}<fieldset class="rate"><legend>Would you attend GridTech again?</legend>${fbOpts('again',['Yes','Maybe','No'])}</fieldset></div>
+<div class="fbs">${fbHead(2,'Your comments','Share as much or as little as you like.')}<label class="fld">What did you find most valuable?<textarea name="valuable" rows="3" maxlength="2000"></textarea></label><label class="fld">Comments on your experience<textarea name="comments" rows="3" maxlength="2000"></textarea></label><label class="fld">Suggestions for future improvements<textarea name="suggestions" rows="3" maxlength="2000"></textarea></label></div>
+<div class="fbs">${fbHead(3,'About you','Optional. Leave blank to stay anonymous.')}<div class="g3"><label class="fld">Name<input name="name" maxlength="120" autocomplete="name"></label><label class="fld">Organisation<input name="org" maxlength="160" autocomplete="organization"></label><label class="fld">Email<input name="email" type="email" maxlength="160" autocomplete="email"></label></div></div>
+<div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<div class="fbgo"><button class="btn" type="submit">Submit Feedback ${arr}</button><p class="fbmsg" id="fbmsg" role="status" aria-live="polite"></p></div>
+</form></div></section>`;
+function bindFeedback(){
+ const f=document.getElementById('fbf'),m=document.getElementById('fbmsg'),b=f.querySelector('button[type=submit]');
+ const say=(t,err)=>{m.className='fbmsg'+(err?' err':'');m.textContent=t};
+ f.onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));
+  if(!d.overall){say('Please rate your overall experience before submitting.',1);f.querySelector('input[name=overall]').focus();return}
+  if(d.email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){say('Please check the email address, or leave it blank.',1);f.querySelector('input[name=email]').focus();return}
+  const run=window.google&&google.script&&google.script.run;
+  if(!run){say('Feedback can only be sent from the live portal at gridtech.com.my.',1);return}
+  b.disabled=true;say('Sending your feedback…');
+  run.withSuccessHandler(()=>{f.outerHTML=`<div class="fbdone" role="status">${ic('check',1.8)}<h2>Thank you for your feedback</h2><p>Your response has been received. We appreciate you taking the time to help shape future GridTech conferences.</p><a class="btn o" href="#home" target="_self" data-go="home">Back to home ${arr}</a></div>`;window.scrollTo(0,0)})
+   .withFailureHandler(()=>{b.disabled=false;say('Sorry, your feedback could not be sent. Please try again.',1)}).submitFeedback(d)}}
+
 const main=document.getElementById('main'),menu=document.getElementById('menu'),hdr=document.getElementById('hdr');
 const GS=window.google&&google.script&&google.script.history;
 function render(key,keepScroll){
  if(key==='exhibition')key='presentation';
- if(!PAGES[key]&&key!=='register')key='home';
+ if(!PAGES[key]&&key!=='register'&&key!=='feedback')key='home';
  menu.innerHTML=Object.entries(PAGES).map(([k,v])=>`<a href="#${k}" target="_self" data-go="${k}" class="${k===key?'on':''}"${k===key?' aria-current="page"':''}>${v}</a>`).join('')+regBtn('Register now','btn mreg');
- main.innerHTML=key==='home'?home():key==='agenda'?agendaPage():key==='speakers'?speakersPage():simple[key]();
- if(key==='agenda')bindAgenda();if(key==='speakers')bindSpeakers();if(key==='presentation')bindPres();
+ main.innerHTML=key==='home'?home():key==='agenda'?agendaPage():key==='speakers'?speakersPage():key==='feedback'?fbPage():simple[key]();
+ if(key==='agenda')bindAgenda();if(key==='speakers')bindSpeakers();if(key==='presentation')bindPres();if(key==='feedback')bindFeedback();
  hdr.classList.remove('open');document.getElementById('burger').setAttribute('aria-expanded','false');
- document.title=(key==='home'?'':(PAGES[key]||'Register')+' | ')+'GridTech 2026';
+ document.title=(key==='home'?'':(PAGES[key]||(key==='feedback'?'Event Survey & Feedback':'Register'))+' | ')+'GridTech 2026';
  if(!keepScroll)window.scrollTo(0,0);
  return key}
 function go(key){key=render(key);if(GS)google.script.history.push({page:key},{page:key});else history.replaceState(null,'','#'+key)}
