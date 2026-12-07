@@ -182,31 +182,26 @@ h2{font-size:clamp(28px,3.2vw,40px);line-height:1.12;letter-spacing:-.03em;margi
 .fb .btn{margin-top:auto}
 /* feedback page */
 .fbf{max-width:880px;display:grid;gap:22px}
-.fbs{border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 4px 18px #103c320a;padding:26px 28px 8px}
-.fbh{display:flex;gap:14px;align-items:flex-start;margin-bottom:10px}.fbh h2{font-size:22px;letter-spacing:-.02em;margin:3px 0 2px}.fbh p{margin:0;font-size:14px}
+.fbs{border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 4px 18px #103c320a;padding:26px 28px}
+.fbh{display:flex;gap:14px;align-items:flex-start;margin-bottom:8px}.fbh h2{font-size:22px;letter-spacing:-.02em;margin:3px 0 2px}.fbh p{margin:0;font-size:14px}
 .fbh .n{flex:none;width:36px;height:36px;border-radius:9px;background:var(--mint);color:var(--green);font-weight:800;display:grid;place-items:center}
-.q{display:flow-root;border:0;box-shadow:inset 0 1px 0 var(--line);margin:0;padding:18px 0 20px;min-width:0}
-.q legend,.q .qt{float:left;width:100%;padding:0;margin:0;display:flex;gap:12px;font-weight:600;color:var(--ink)}
-.qn{flex:none;width:28px;height:28px;border-radius:8px;background:var(--mint);color:var(--green);font-size:14px;font-weight:800;display:grid;place-items:center;margin-top:-2px}
-.opt{font-weight:500;color:var(--muted);font-size:14px}
-.qb{clear:both;padding:12px 0 0 40px}
-.opts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.opts label,.choices label{position:relative}
-.opts input,.choices input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.opts span{display:grid;place-items:center;min-width:48px;height:44px;padding:0 12px;border:1px solid #b9cfc6;border-radius:9px;background:#fff;font-weight:700;color:var(--deep)}
-.scale{display:flex;justify-content:space-between;width:264px;max-width:100%;font-size:13px;color:var(--muted);margin-top:6px}
-.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.choices span{display:flex;align-items:center;gap:10px;min-height:46px;padding:10px 14px;border:1px solid #b9cfc6;border-radius:9px;background:#fff;font-weight:600;color:var(--deep);line-height:1.3}
-.choices span:before{content:'';flex:none;width:16px;height:16px;border-radius:50%;border:1.5px solid #8fae9f;background:#fff}
-.opts label:hover span,.choices label:hover span{background:var(--mint2)}
-.opts input:checked+span,.choices input:checked+span{background:var(--green);border-color:var(--green);color:#fff}
-.choices input:checked+span:before{border-color:#fff;box-shadow:inset 0 0 0 3.5px var(--green);background:#fff}
-.opts input:focus-visible+span,.choices input:focus-visible+span{outline:3px solid #00a9bb;outline-offset:2px}
+.rate{display:flow-root;border:0;box-shadow:inset 0 1px 0 var(--line);margin:0;padding:12px 0;min-width:0}
+.rate:last-child{padding-bottom:0}
+.rate legend{float:left;padding:0;margin:0;font-weight:600;line-height:44px}
+.req{font-size:12px;font-weight:700;color:var(--green);background:var(--mint);border-radius:6px;padding:3px 8px;margin-left:8px;vertical-align:1px}
+.opts{float:right;display:flex;gap:6px}
+.opts label{position:relative}
+.opts input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.opts span{display:grid;place-items:center;min-width:46px;height:44px;padding:0 12px;border:1px solid #b9cfc6;border-radius:9px;background:#fff;font-weight:700;color:var(--deep)}
+.opts label:hover span{background:var(--mint2)}
+.opts input:checked+span{background:var(--green);border-color:var(--green);color:#fff}
+.opts input:focus-visible+span{outline:3px solid #00a9bb;outline-offset:2px}
 .fbf input,.fbf textarea{scroll-margin-top:110px}
-.fld{display:block;width:100%}
-.qb textarea,.qb input[type=text]{display:block;width:100%;padding:10px 12px;border:1px solid #b9cfc6;border-radius:9px;background:#fff;font:inherit;color:var(--ink)}
-.qb textarea{resize:vertical;min-height:110px}.qb input[type=text]{min-height:44px}
-.other{margin-top:10px}.qb .other[hidden]{display:none}
+.scale{display:flex;justify-content:flex-end;gap:8px;font-size:13px;color:var(--muted);margin:0 0 2px}
+.fld{display:block;font-weight:600;margin-top:16px}
+.fld textarea,.fld input{display:block;width:100%;margin-top:6px;padding:10px 12px;border:1px solid #b9cfc6;border-radius:9px;background:#fff;font:inherit;font-weight:400;color:var(--ink)}
+.fld textarea{resize:vertical;min-height:96px}.fld input{min-height:44px}
+.fbs .g3{gap:16px;margin-top:16px}.fbs .g3 .fld{margin-top:0}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .fbgo{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
 .fbgo .btn{min-height:50px;padding:12px 28px;font-size:17px}
@@ -214,7 +209,7 @@ h2{font-size:clamp(28px,3.2vw,40px);line-height:1.12;letter-spacing:-.03em;margi
 .fbmsg{margin:0;font-weight:600;color:var(--deep)}.fbmsg.err{color:#b42318}
 .fbdone{max-width:880px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(150deg,var(--mint2) 35%,var(--mint));padding:40px 36px}
 .fbdone>svg{width:46px;height:46px;color:var(--green)}.fbdone h2{margin:12px 0 8px}.fbdone p{margin:0 0 20px;max-width:560px}
-@media(max-width:700px){.fbs{padding:22px 18px 4px}.qb{padding-left:0}.choices{grid-template-columns:minmax(0,1fr)}.opts label{flex:1}.opts span{min-width:0}.scale{width:100%}}
+@media(max-width:700px){.fbs{padding:22px 18px}.rate legend{float:none;line-height:1.4;padding-top:4px;margin-bottom:10px}.opts{float:none}.opts label{flex:1}.opts span{min-width:0}.scale{justify-content:space-between}}
 @media(min-width:1001px){.vf{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}.vf .venue{min-height:100%}.vf .venue .img{inset:0 50% 0 0}.vf .venue .t{margin-left:47%;padding:34px 34px 34px 0}}
 /* inner pages */
 .ph-head{background:linear-gradient(110deg,#f3fbf8 45%,#dff4ec);padding:44px 0 40px;position:relative;overflow:hidden}
@@ -576,26 +571,22 @@ const simple={
 };
 
 /* event survey and feedback: saved to the Feedback tab by submitFeedback() in Code.gs */
-const FB_PARTS=['Keynote session','Plenary session','Technical presentation sessions','Exhibition booths','Networking opportunities','Other'];
-const fbRate=(n,name,q)=>`<fieldset class="q"><legend><span class="qn">${n}</span><span>${q}</span></legend><div class="qb"><div class="opts">${[1,2,3,4,5].map(v=>`<label><input type="radio" name="${name}" value="${v}" required><span>${v}</span></label>`).join('')}</div><div class="scale"><span>1 Lowest</span><span>5 Highest</span></div></div></fieldset>`;
-const fbText=(n,name,q,rows,opt)=>`<div class="q"><label class="qt" for="fb_${name}"><span class="qn">${n}</span><span>${q}${opt?' <span class="opt">(optional)</span>':''}</span></label><div class="qb">${rows?`<textarea id="fb_${name}" name="${name}" rows="${rows}" maxlength="2000"${opt?'':' required'}></textarea>`:`<input type="text" id="fb_${name}" name="${name}" maxlength="120" autocomplete="name">`}</div></div>`;
+const FB_RATE=[['overall','Overall experience'],['programme','Programme and sessions'],['speakers','Speakers and presenters'],['booths','Exhibition booths'],['venue','Venue and facilities'],['organising','Organisation and registration']];
+const fbOpts=(name,vals,req)=>`<div class="opts${vals.length<5?' wide':''}">${vals.map(v=>`<label><input type="radio" name="${name}" value="${v}"${req?' required':''}><span>${v}</span></label>`).join('')}</div>`;
 const fbHead=(n,t,d)=>`<div class="fbh"><span class="n">${n}</span><div><h2>${t}</h2><p class="muted">${d}</p></div></div>`;
-const fbPage=()=>pageHead('Event Survey &amp; Feedback','Tell us how GridTech 2026 went for you. Your answers help us plan better conferences.')+`<section class="sec"><div class="wrap"><form class="fbf" id="fbf" novalidate>
-<div class="fbs">${fbHead('A','Your GridTech 2026','All questions are required unless marked optional.')}${fbText(1,'name','Name',0,1)}${fbRate(2,'satisfaction','Overall, how satisfied were you with GridTech 2026?')}
-<fieldset class="q"><legend><span class="qn">3</span><span>Which part of GridTech 2026 did you find most valuable? <span class="opt">Choose one.</span></span></legend><div class="qb"><div class="choices">${FB_PARTS.map(v=>`<label><input type="radio" name="part" value="${v}" required><span>${v}</span></label>`).join('')}</div><input type="text" class="other" id="fb_other" name="partOther" maxlength="200" placeholder="Please specify" aria-label="Other: please specify" hidden></div></fieldset></div>
-<div class="fbs">${fbHead('B','Rate your experience','From 1 (lowest) to 5 (highest).')}${fbRate(4,'relevance','Please rate the relevance and usefulness of the conference content to your work or professional development.')}${fbRate(5,'flow','Please rate the overall programme flow, including session format and timing.')}${fbRate(6,'booths','Please rate your experience with the exhibition booths.')}${fbRate(7,'venue','Please rate the conference venue, facilities and refreshments.')}${fbRate(8,'recommend','Based on your overall experience, how likely are you to recommend a future GridTech conference to a colleague?')}</div>
-<div class="fbs">${fbHead('C','Your thoughts','Share as much as you like.')}${fbText(9,'valuable','What was the most valuable part of GridTech 2026?',4)}${fbText(10,'improvement','What is one improvement or topic you would suggest for the next GridTech conference?',4)}</div>
+const fbPage=()=>pageHead('Event Survey &amp; Feedback','Tell us how GridTech 2026 went for you. Your ratings, comments and suggestions help us plan better conferences.')+`<section class="sec"><div class="wrap"><form class="fbf" id="fbf" novalidate>
+<div class="fbs">${fbHead(1,'Rate the conference','From 1 (poor) to 5 (excellent).')}${FB_RATE.map(([k,t],i)=>`<fieldset class="rate"><legend>${t}${i?'':'<span class="req">Required</span>'}</legend>${fbOpts(k,[1,2,3,4,5],!i)}</fieldset>`).join('')}<fieldset class="rate"><legend>Would you attend GridTech again?</legend>${fbOpts('again',['Yes','Maybe','No'])}</fieldset></div>
+<div class="fbs">${fbHead(2,'Your comments','Share as much or as little as you like.')}<label class="fld">What did you find most valuable?<textarea name="valuable" rows="3" maxlength="2000"></textarea></label><label class="fld">Comments on your experience<textarea name="comments" rows="3" maxlength="2000"></textarea></label><label class="fld">Suggestions for future improvements<textarea name="suggestions" rows="3" maxlength="2000"></textarea></label></div>
+<div class="fbs">${fbHead(3,'About you','Optional. Leave blank to stay anonymous.')}<div class="g3"><label class="fld">Name<input name="name" maxlength="120" autocomplete="name"></label><label class="fld">Organisation<input name="org" maxlength="160" autocomplete="organization"></label><label class="fld">Email<input name="email" type="email" maxlength="160" autocomplete="email"></label></div></div>
 <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
 <div class="fbgo"><button class="btn" type="submit">Submit Feedback ${arr}</button><p class="fbmsg" id="fbmsg" role="status" aria-live="polite"></p></div>
 </form></div></section>`;
 function bindFeedback(){
- const f=document.getElementById('fbf'),m=document.getElementById('fbmsg'),b=f.querySelector('button[type=submit]'),oth=document.getElementById('fb_other');
+ const f=document.getElementById('fbf'),m=document.getElementById('fbmsg'),b=f.querySelector('button[type=submit]');
  const say=(t,err)=>{m.className='fbmsg'+(err?' err':'');m.textContent=t};
- f.querySelectorAll('input[name=part]').forEach(r=>r.onchange=()=>{oth.hidden=r.value!=='Other';if(!oth.hidden)oth.focus()});
- const need=[['satisfaction',2],['part',3],['relevance',4],['flow',5],['booths',6],['venue',7],['recommend',8],['valuable',9],['improvement',10]];
  f.onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));
-  for(const [k,n] of need){if(!String(d[k]||'').trim()){say('Please answer question '+n+'.',1);f.querySelector('[name='+k+']').focus();return}}
-  if(d.part==='Other'&&!String(d.partOther||'').trim()){say('Please tell us which other part you found most valuable (question 3).',1);oth.focus();return}
+  if(!d.overall){say('Please rate your overall experience before submitting.',1);f.querySelector('input[name=overall]').focus();return}
+  if(d.email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){say('Please check the email address, or leave it blank.',1);f.querySelector('input[name=email]').focus();return}
   const run=window.google&&google.script&&google.script.run;
   if(!run){say('Feedback can only be sent from the live portal at gridtech.com.my.',1);return}
   b.disabled=true;say('Sending your feedback…');
