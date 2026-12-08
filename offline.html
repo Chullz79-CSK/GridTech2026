@@ -521,7 +521,8 @@ function detail(id,open){if(!id)return '';
  if(forums[id]){label='View panel';body=forums[id].map((x,i)=>`<div class="paper"><small>${i?'Panellist':'Moderator'}</small><br>${hi(x)}</div>`).join('')}
  else{const ps=papers.filter(p=>String(p[0]).split('-')[0]===id);if(!ps.length&&!chairs[id])return '';const w=/^G/.test(id)?['innovation','innovations']:['paper','papers'];label=`View ${ps.length} ${ps.length===1?w[0]:w[1]}`;body=ps.map(p=>`<div class="paper"><strong>${esc(p[0])} · ${hi(p[1])}</strong><br><small>${hi(p[2])}</small></div>`).join('')+(chairs[id]?`<p class="muted" style="font-size:14px;margin:8px 0 0">Session chairman: ${hi(chairs[id])}</p>`:'')}
  return `<details${open?' open':''}><summary>${label}</summary>${body}</details>`}
-function session(s){return `<article class="session" style="--accent:${colors[s[2]]||'#64748b'}"><div class="time">${esc(s[0])} – ${esc(s[1])}</div><div class="sb"><div class="tag">${esc(s[2])}${sessionNo[codeOf(s)]?' · Session '+esc(sessionNo[codeOf(s)]):''}</div><h3>${hi(s[3])}</h3>${s[4]?`<div class="muted">${hi(s[4])}</div>`:''}${s[6]?`<div class="fmt">${esc(s[6])}</div>`:''}${detail(codeOf(s),!!q||track!=='all')}</div></article>`}
+const noTag=(s,d)=>d===0&&['Plenary','Addresses & Awards','Networking'].includes(s[2])&&(s[0]<'11:00'||['13:15','15:30'].includes(s[0]));
+function session(s,d){return `<article class="session" style="--accent:${colors[s[2]]||'#64748b'}"><div class="time">${esc(s[0])} – ${esc(s[1])}</div><div class="sb">${noTag(s,d)?'':`<div class="tag">${esc(s[2])}${sessionNo[codeOf(s)]?' · Session '+esc(sessionNo[codeOf(s)]):''}</div>`}<h3>${hi(s[3])}</h3>${s[4]?`<div class="muted">${hi(s[4])}</div>`:''}${s[6]?`<div class="fmt">${esc(s[6])}</div>`:''}${detail(codeOf(s),!!q||track!=='all')}</div></article>`}
 function matches(s){const ql=q.toLowerCase(),id=codeOf(s);
  if(track==='tech'&&s[2]!=='Presentation Track')return false;if(track==='gite'&&s[2]!=='GITE Innovation')return false;
  if(track==='all'&&cat!=='All'&&s[2]!==cat)return false;
@@ -529,7 +530,7 @@ function matches(s){const ql=q.toLowerCase(),id=codeOf(s);
  const hay=[s.join(' '),papers.filter(p=>String(p[0]).split('-')[0]===id).map(p=>p.join(' ')).join(' '),(forums[id]||[]).join(' '),chairs[id]||''].join(' ').toLowerCase();
  return hay.includes(ql)}
 function results(){const days=track==='all'?[day]:[0,1];let h='';
- days.forEach(d=>{const a=(agenda[d]||[]).filter(matches);if(a.length){if(days.length>1)h+=`<h2 class="dayh">${d?'Friday, 11 December':'Thursday, 10 December'}</h2>`;h+=a.map(session).join('')}});
+ days.forEach(d=>{const a=(agenda[d]||[]).filter(matches);if(a.length){if(days.length>1)h+=`<h2 class="dayh">${d?'Friday, 11 December':'Thursday, 10 December'}</h2>`;h+=a.map(s=>session(s,d)).join('')}});
  document.getElementById('res').innerHTML=h||'<p class="notice">No matching sessions. Try the other day or clear the search.</p>'}
 function agendaPage(){
  const notes={all:'Parallel sessions are listed separately.',tech:'Sessions 1–4: four presentation tracks, sixteen technical papers. Tracks A and C in Main Hall, B and D in Hall 1.',gite:'Sessions 5–6: nine GITE Project Winners 2026 across two special tracks. Track I in Main Hall, Track II in Hall 1.'};
