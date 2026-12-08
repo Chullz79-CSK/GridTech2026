@@ -21,3 +21,12 @@ The site is ready for Cloudflare Pages, which works with a private GitHub repo a
 `_headers` holds the security headers (HSTS, content security policy, no framing, nosniff, referrer and permissions policies). If `EXEC_URL` ever points somewhere other than `script.google.com`, add that address to `frame-src` in `_headers`.
 
 The font (Plus Jakarta Sans, SIL Open Font License) is stored in `fonts/`, so the pages make no Google Fonts requests. The wrapper's styles and script are in `css/wrapper.css` and `js/wrapper.js`; `EXEC_URL` now lives in `js/wrapper.js`.
+
+## Survey results for organisers (`?page=admin`)
+
+`https://gridtech.com.my/?page=admin` opens a passcode screen for the Event Survey & Feedback results. It is not in the menu, and the page holds no data: results load from the Apps Script functions only after the server checks the passcode. The delegates' feedback form is unchanged.
+
+- Passcode: set once in the Apps Script editor under Project Settings → Script Properties as `ADMIN_PASSCODE` (at least 8 characters, 12 or more recommended). It is never stored in this repo or in the page. Changing it signs out everyone.
+- After 5 wrong passcodes in 15 minutes the results page locks for 15 minutes (for everyone). A correct passcode opens a session that lasts 2 hours.
+- The dashboard shows total responses, average rating per question, the attend-again split, the rating distribution and the latest comments (with any name, organisation and email the delegate chose to give). It refreshes every 45 seconds and has an Export CSV button with every response.
+- The Apps Script files (`Code.gs`, new `Admin.html`) are kept with the other Apps Script source, outside this public repo. The offline copy has no results page.
