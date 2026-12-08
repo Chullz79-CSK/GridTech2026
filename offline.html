@@ -149,7 +149,7 @@ h1 em{font-style:normal;color:var(--green)}
 .sec{padding:64px 0}
 h2{font-size:clamp(28px,3.2vw,40px);line-height:1.12;letter-spacing:-.03em;margin:10px 0 14px}
 /* event host quote */
-.hq{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;margin-top:30px;padding:18px 44px;border-radius:20px;background:radial-gradient(120% 140% at 85% 30%,#0a9b5a 0%,#087c48 38%,#0b5a3d 70%,#103c32 100%);color:#fff;box-shadow:0 14px 34px #103c3226}
+.hq{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;min-height:237px;margin-top:30px;padding:18px 44px;border-radius:20px;background:radial-gradient(120% 140% at 85% 30%,#0a9b5a 0%,#087c48 38%,#0b5a3d 70%,#103c32 100%);color:#fff;box-shadow:0 14px 34px #103c3226}
 .hq-q{margin:0;align-self:center}
 .hq .eyebrow{color:#c9f0dc}.hq .eyebrow:before{background:#4cc78c}
 .hq blockquote{position:relative;margin:22px 0 12px;padding:4px 0 4px 26px;border-left:4px solid #4cc78c}
@@ -334,7 +334,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px}
 @media(max-width:1080px){nav.menu{display:none}.burger{display:grid;place-items:center}
  header.open nav.menu{display:flex;flex-direction:column;align-items:stretch;position:absolute;top:100%;left:0;right:0;background:#fff;padding:10px 4% 18px;box-shadow:0 14px 24px #0001;gap:0}
  header.open nav.menu a{padding:12px 0;border-bottom:1px solid var(--line)}}
-@media(max-width:900px){.hq{grid-template-columns:minmax(0,1fr);gap:18px;padding:0 24px 26px;margin-top:22px}.hq-ph{order:-1;margin:-50px 0 0}.hq-ph .pc{height:250px;margin:0 auto}.cards,.g3{grid-template-columns:minmax(0,1fr)}.people{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:900px){.hq{grid-template-columns:minmax(0,1fr);gap:18px;padding:0 24px 26px;margin-top:22px;min-height:0}.hq-ph{order:-1;margin:-50px 0 0}.hq-ph .pc{height:250px;margin:0 auto}.cards,.g3{grid-template-columns:minmax(0,1fr)}.people{grid-template-columns:repeat(2,minmax(0,1fr))}
  .ql{grid-template-columns:repeat(3,minmax(0,1fr))}.ql a:nth-child(4){border-left:0}.ql a:nth-child(n+4){border-top:1px solid var(--line)}}
 @media(max-width:700px){.hero .art{inset:0;opacity:.22}.hero .art:before{display:none}.hero .in{padding:40px 0 64px}.facts span+span{border:0;padding:0}
  .brand span{display:none}.ql{grid-template-columns:repeat(2,minmax(0,1fr))}.ql a{border-left:0!important;border-top:1px solid var(--line)}.ql a:first-child{border-top:0}.ql a:nth-child(2){border-top:0}
@@ -502,7 +502,7 @@ document.getElementById('logo').src=A.logo||'';document.getElementById('tnbLogo'
 const pageHead=(t,d)=>`<section class="ph-head"><div class="swoosh"></div><div class="wrap" style="position:relative"><div class="eyebrow">GridTech 2026 · 10–11 December</div><h1>${t}</h1><p>${d}</p></div></section>`;
 
 /* Event host quote: paste the committee-approved text here (plain text). Empty = section shows portrait, name and title only. */
-const HOST_QUOTE='The GridTech 2026 Conference brings together industry leaders, professionals and technology partners to explore innovations, share insights and chart the next chapter of Advancing the Energy Transition & Beyond.';
+const HOST_QUOTE='Reliable power and an intelligent grid are the foundation of a sustainable energy future, and GridTech 2026 brings the people building it together.';
 function home(){
  const ql=[['agenda','cal','Agenda','View the full conference schedule'],['vvip','star','VVIPs','Meet our distinguished guests and delegates'],['speakers','ppl','Speakers','Meet industry leaders and expert speakers'],['presentation','screen','Presentations','Explore technical papers and GITE innovations'],['venue','pin','Venue','Find your way to Leo Moggie Convention Centre'],['resources','doc','Resources','Access materials, slides and event information']];
  const cards=[['programme','cal','Conference Agenda','A 2-day programme featuring keynote addresses, technical forums, paper presentations and GITE innovation tracks.','View agenda','agenda'],['speakers','ppl','Speakers','Hear from distinguished leaders, industry experts and technology innovators driving the future of the grid.','Meet the speakers','speakers'],['presentation','screen','Presentations','Technical paper presentations and GITE innovation showcases across four presentation tracks and two special tracks.','View presentations','presentation']];
