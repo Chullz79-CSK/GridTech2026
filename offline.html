@@ -467,7 +467,7 @@ const gtSy=s=>typeof s==='string'?s.replace(/(?:Ts\. )?Ahmed Syukry (?:bin )?Ab 
 const gtFix=o=>Array.isArray(o)?o.map(gtFix):o&&typeof o==='object'?Object.fromEntries(Object.entries(o).map(([k,v])=>[gtFx(k),gtFix(v)])):gtSy(gtFx(o));
 const D=gtFix(window.GT_DATA),A=window.GT_ASSETS||{},CFG=D.config||{};
 const {agenda,papers,forums,chairs,forumInfo,speakerProfiles}=D;const sessionNo=D.sessionNo||{};
-(agenda||[]).forEach(day=>(day||[]).forEach(r=>{if(r[2]==='Technical Forum'&&!/Hall/.test(r[4]||''))r[4]=(r[4]?r[4]+' · ':'')+'Main Hall'}));Object.keys(forumInfo||{}).forEach(k=>{const f=forumInfo[k];if(f&&!/Hall/.test(f[1]||''))f[1]=(f[1]?f[1]+' · ':'')+'Main Hall'});
+(agenda||[]).forEach(day=>(day||[]).forEach(r=>{if(r[2]==='Technical Forum'&&!/Hall/.test((r[3]||'')+(r[4]||'')))r[3]=(r[3]||'Technical Forum')+' · Main Hall'}));Object.keys(forumInfo||{}).forEach(k=>{const f=forumInfo[k];if(f&&!/Hall/.test(f[1]||''))f[1]=(f[1]?f[1]+' · ':'')+'Main Hall'});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const I={
  cal:'<rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M7.5 13.5h2M11 13.5h2M14.5 13.5h2M7.5 17h2M11 17h2"/>',
@@ -523,7 +523,8 @@ function detail(id,open){if(!id)return '';
  else{const ps=papers.filter(p=>String(p[0]).split('-')[0]===id);if(!ps.length&&!chairs[id])return '';const w=/^G/.test(id)?['innovation','innovations']:['paper','papers'];label=`View ${ps.length} ${ps.length===1?w[0]:w[1]}`;body=ps.map(p=>`<div class="paper"><strong>${esc(p[0])} · ${hi(p[1])}</strong><br><small>${hi(p[2])}</small></div>`).join('')+(chairs[id]?`<p class="muted" style="font-size:14px;margin:8px 0 0">Session chairman: ${hi(chairs[id])}</p>`:'')}
  return `<details${open?' open':''}><summary>${label}</summary>${body}</details>`}
 const noTag=(s,d)=>d===0&&['Plenary','Addresses & Awards','Networking'].includes(s[2])&&(s[0]<'11:00'||['13:15','15:30'].includes(s[0]));
-function session(s,d){return `<article class="session" style="--accent:${colors[s[2]]||'#64748b'}"><div class="time">${esc(s[0])} – ${esc(s[1])}</div><div class="sb">${noTag(s,d)?'':`<div class="tag">${esc(s[2])}${sessionNo[codeOf(s)]?' · Session '+esc(sessionNo[codeOf(s)]):''}</div>`}<h3>${hi(s[3])}</h3>${s[4]?`<div class="muted">${hi(s[4])}</div>`:''}${s[6]?`<div class="fmt">${esc(s[6])}</div>`:''}${detail(codeOf(s),!!q||track!=='all')}</div></article>`}
+const hallOf=s=>{const m=/^(.*?) · ((?:Main )?Hall(?: \d+)?)$/.exec(s[4]||'');return m?[s[3]+' · '+m[2],m[1]]:[s[3],s[4]]};
+function session(s,d){return `<article class="session" style="--accent:${colors[s[2]]||'#64748b'}"><div class="time">${esc(s[0])} – ${esc(s[1])}</div><div class="sb">${noTag(s,d)?'':`<div class="tag">${esc(s[2])}${sessionNo[codeOf(s)]?' · Session '+esc(sessionNo[codeOf(s)]):''}</div>`}${(([t,u])=>`<h3>${hi(t)}</h3>${u?`<div class="muted">${hi(u)}</div>`:''}`)(hallOf(s))}${s[6]?`<div class="fmt">${esc(s[6])}</div>`:''}${detail(codeOf(s),!!q||track!=='all')}</div></article>`}
 function matches(s){const ql=q.toLowerCase(),id=codeOf(s);
  if(track==='tech'&&s[2]!=='Presentation Track')return false;if(track==='gite'&&s[2]!=='GITE Innovation')return false;
  if(track==='all'&&cat!=='All'&&s[2]!==cat)return false;
