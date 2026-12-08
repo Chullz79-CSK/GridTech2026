@@ -25,3 +25,7 @@
 
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Programme PDF: browsers check for a newer copy each time, so a re-upload shows at once.
+/GridTech2026-Conference-Programme.pdf
+  Cache-Control: no-cache
