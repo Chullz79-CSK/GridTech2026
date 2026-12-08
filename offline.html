@@ -153,7 +153,7 @@ h2{font-size:clamp(28px,3.2vw,40px);line-height:1.12;letter-spacing:-.03em;margi
 .hq-q{margin:0}
 .hq blockquote{position:relative;margin:34px 0 18px;padding:6px 0 6px 28px;border-left:5px solid var(--green)}
 .hq blockquote:before{content:'\201C';position:absolute;left:20px;top:-40px;font-size:88px;line-height:1;font-weight:800;color:#33b07740;pointer-events:none}
-.hq blockquote p{position:relative;margin:0;font-size:clamp(20px,2vw,26px);line-height:1.4;letter-spacing:-.015em;font-weight:600;color:var(--ink);text-wrap:pretty}
+.hq blockquote p{position:relative;margin:0;font-size:clamp(19px,1.75vw,23px);line-height:1.38;letter-spacing:-.015em;font-weight:600;color:var(--ink);text-wrap:pretty}
 .hq figcaption{padding-left:33px;margin-top:4px}.hq figcaption b{display:block;font-size:17px;color:var(--deep)}.hq figcaption span{display:block;color:var(--muted);font-size:15px;margin-top:2px}
 .hq-ph .pc{width:auto;height:256px;aspect-ratio:480/515;margin:0}
 .hq-ph .pc:before{display:none}
@@ -500,7 +500,7 @@ document.getElementById('logo').src=A.logo||'';document.getElementById('tnbLogo'
 const pageHead=(t,d)=>`<section class="ph-head"><div class="swoosh"></div><div class="wrap" style="position:relative"><div class="eyebrow">GridTech 2026 · 10–11 December</div><h1>${t}</h1><p>${d}</p></div></section>`;
 
 /* Event host quote: paste the committee-approved text here (plain text). Empty = section shows portrait, name and title only. */
-const HOST_QUOTE='';
+const HOST_QUOTE='The GridTech 2026 Conference brings together industry leaders, professionals and technology partners to explore innovations, share insights and chart the next chapter of Advancing the Energy Transition & Beyond.';
 function home(){
  const ql=[['agenda','cal','Agenda','View the full conference schedule'],['vvip','star','VVIPs','Meet our distinguished guests and delegates'],['speakers','ppl','Speakers','Meet industry leaders and expert speakers'],['presentation','screen','Presentations','Explore technical papers and GITE innovations'],['venue','pin','Venue','Find your way to Leo Moggie Convention Centre'],['resources','doc','Resources','Access materials, slides and event information']];
  const cards=[['programme','cal','Conference Agenda','A 2-day programme featuring keynote addresses, technical forums, paper presentations and GITE innovation tracks.','View agenda','agenda'],['speakers','ppl','Speakers','Hear from distinguished leaders, industry experts and technology innovators driving the future of the grid.','Meet the speakers','speakers'],['presentation','screen','Presentations','Technical paper presentations and GITE innovation showcases across four presentation tracks and two special tracks.','View presentations','presentation']];
