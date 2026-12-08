@@ -26,7 +26,7 @@ The font (Plus Jakarta Sans, SIL Open Font License) is stored in `fonts/`, so th
 
 `https://gridtech.com.my/?page=admin` opens a passcode screen for the Event Survey & Feedback results. It is not in the menu, and the page holds no data: results load from the Apps Script functions only after the server checks the passcode. The delegates' feedback form is unchanged.
 
-- Passcode: set once in the Apps Script editor under Project Settings → Script Properties as `ADMIN_PASSCODE` (at least 8 characters, 12 or more recommended). It is never stored in this repo or in the page. Changing it signs out everyone.
+- Passcode: in the content Sheet's **Settings** tab, a row with `adminPasscode` in column A and the passcode in column B (at least 8 characters, 12 or more recommended). If that row is missing or empty, the Script Property `ADMIN_PASSCODE` is used instead. The passcode is read only on the server: the portal sends visitors only the named Settings it needs (registration links, programme PDF, cache time), never this row. Anyone with access to the Sheet can see the passcode. It is never stored in this repo or in the page. Changing it signs out everyone.
 - After 5 wrong passcodes in 15 minutes the results page locks for 15 minutes (for everyone). A correct passcode opens a session that lasts 2 hours.
 - The dashboard shows total responses, average rating per question, the attend-again split, the rating distribution and the latest comments (with any name, organisation and email the delegate chose to give). It refreshes every 45 seconds and has an Export CSV button with every response.
 - The Apps Script files (`Code.gs`, new `Admin.html`) are kept with the other Apps Script source, outside this public repo. The offline copy has no results page.
