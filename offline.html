@@ -155,11 +155,9 @@ h2{font-size:clamp(28px,3.2vw,40px);line-height:1.12;letter-spacing:-.03em;margi
 .hq blockquote:before{content:'\201C';position:absolute;left:20px;top:-58px;font-size:110px;line-height:1;font-weight:800;color:#33b07740;pointer-events:none}
 .hq blockquote p{position:relative;margin:0;font-size:clamp(21px,2.2vw,29px);line-height:1.4;letter-spacing:-.015em;font-weight:600;color:var(--ink);text-wrap:pretty}
 .hq figcaption{padding-left:33px;margin-top:4px}.hq figcaption b{display:block;font-size:17px;color:var(--deep)}.hq figcaption span{display:block;color:var(--muted);font-size:15px;margin-top:2px}
-.hq-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;padding-left:33px}
-.hq-chips span{display:inline-flex;gap:8px;align-items:center;padding:7px 15px 7px 11px;border-radius:99px;background:var(--mint2);border:1px solid var(--line);font-weight:700;font-size:14px;color:var(--deep)}
-.hq-chips svg{width:20px;height:20px;flex:none;color:var(--green)}
 .hq-ph .pc{width:100%;max-width:380px;margin:0 0 0 auto;aspect-ratio:520/651}
-.hq-ph .pc:before{inset:16% 0 0}
+.hq-ph .pc:before{display:none}
+.hq-ph .pc .ph{clip-path:none}
 .hq-ph .pc img{width:100%;height:auto}
 .more{font-weight:700;text-decoration:none;display:inline-flex;gap:8px;align-items:center}.more svg{width:18px;height:18px;flex:none}
 /* cards */
@@ -338,7 +336,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px}
  .ql{grid-template-columns:repeat(3,minmax(0,1fr))}.ql a:nth-child(4){border-left:0}.ql a:nth-child(n+4){border-top:1px solid var(--line)}}
 @media(max-width:700px){.hero .art{inset:0;opacity:.22}.hero .art:before{display:none}.hero .in{padding:40px 0 64px}.facts span+span{border:0;padding:0}
  .brand span{display:none}.ql{grid-template-columns:repeat(2,minmax(0,1fr))}.ql a{border-left:0!important;border-top:1px solid var(--line)}.ql a:first-child{border-top:0}.ql a:nth-child(2){border-top:0}
- .ph-head .swoosh{display:none}.hq blockquote{padding-left:20px}.hq blockquote:before{left:12px;top:-48px;font-size:92px}.hq figcaption,.hq-chips{padding-left:25px}
+ .ph-head .swoosh{display:none}.hq blockquote{padding-left:20px}.hq blockquote:before{left:12px;top:-48px;font-size:92px}.hq figcaption{padding-left:25px}
  .venue{flex-direction:column;align-items:stretch}.venue .img{position:relative;inset:auto;height:180px}.venue .img:after{background:linear-gradient(180deg,#0000 50%,#f2faf7)}.venue .t{margin:0;padding:6px 22px 26px}.fb{padding:26px 22px}
  .session{grid-template-columns:minmax(0,1fr)}.session .time{padding:8px 16px}.sec{padding:44px 0}}
 @media(max-width:440px){.people{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}.people h3{font-size:15px}}
@@ -501,11 +499,10 @@ const ext=(url,label,cls='btn')=>url?`<a class="${cls}" href="${esc(url)}" targe
 document.getElementById('logo').src=A.logo||'';document.getElementById('tnbLogo').src=A.tnb||'';
 const pageHead=(t,d)=>`<section class="ph-head"><div class="swoosh"></div><div class="wrap" style="position:relative"><div class="eyebrow">GridTech 2026 · 10–11 December</div><h1>${t}</h1><p>${d}</p></div></section>`;
 
-/* Event host quote: paste the committee-approved text here (plain text). Empty = section shows portrait, name and themes only. */
+/* Event host quote: paste the committee-approved text here (plain text). Empty = section shows portrait, name and title only. */
 const HOST_QUOTE='';
 function home(){
  const ql=[['agenda','cal','Agenda','View the full conference schedule'],['vvip','star','VVIPs','Meet our distinguished guests and delegates'],['speakers','ppl','Speakers','Meet industry leaders and expert speakers'],['presentation','screen','Presentations','Explore technical papers and GITE innovations'],['venue','pin','Venue','Find your way to Leo Moggie Convention Centre'],['resources','doc','Resources','Access materials, slides and event information']];
- const themes=[['tower','Grid Modernisation'],['chip','Digital &amp; AI in Grid'],['leaf','Energy Transition']];
  const cards=[['programme','cal','Conference Agenda','A 2-day programme featuring keynote addresses, technical forums, paper presentations and GITE innovation tracks.','View agenda','agenda'],['speakers','ppl','Speakers','Hear from distinguished leaders, industry experts and technology innovators driving the future of the grid.','Meet the speakers','speakers'],['presentation','screen','Presentations','Technical paper presentations and GITE innovation showcases across four presentation tracks and two special tracks.','View presentations','presentation']];
  return `<section class="hero"><div class="art" style="background-image:url('${A.hero}')"></div><div class="swoosh"></div><div class="swoosh s2"></div><div class="wrap in"><div class="copy">
  <div class="eyebrow">GridTech 2026 Conference</div>
@@ -514,7 +511,7 @@ function home(){
  <div class="facts"><span>${ic('cal')}10–11 December 2026</span><span>${ic('pin')}Leo Moggie Convention Centre, TNB Platinum Campus, Bangsar</span></div>
  <div class="row">${ext(CFG.registrationUrl,'Event Registration')}${ext(CFG.eticketUrl,'Get Session E-ticket','btn o')}</div></div></div></section>
  <div class="wrap"><nav class="ql" aria-label="Quick links">${ql.map(([p,i,t,d])=>`<a href="#${p}" target="_self" data-go="${p}">${ic(i,1.6)}<b>${t}</b><small>${d}</small></a>`).join('')}</nav></div>
- <section class="sec"><div class="wrap"><section class="hq" aria-labelledby="hqH"><figure class="hq-q"><div class="eyebrow" id="hqH">Message from the Event Host</div>${HOST_QUOTE?`<blockquote><p>${esc(HOST_QUOTE)}</p></blockquote>`:''}<figcaption><b>YBhg. Dato’ Ir. Hasmarizal bin Hassan</b><span>Chief Grid Officer, TNB</span></figcaption><div class="hq-chips" aria-label="Conference themes">${themes.map(([i,t])=>`<span>${ic(i,1.8)}${t}</span>`).join('')}</div></figure><div class="hq-ph"><div class="pc">${A.hostq?`<div class="ph"><img src="${A.hostq}" alt="Portrait of YBhg. Dato’ Ir. Hasmarizal bin Hassan" width="520" height="651"></div>`:''}</div></div></section>
+ <section class="sec"><div class="wrap"><section class="hq" aria-labelledby="hqH"><figure class="hq-q"><div class="eyebrow" id="hqH">Message from the Event Host</div>${HOST_QUOTE?`<blockquote><p>${esc(HOST_QUOTE)}</p></blockquote>`:''}<figcaption><b>YBhg. Dato’ Ir. Hasmarizal bin Hassan</b><span>Chief Grid Officer, TNB</span></figcaption></figure><div class="hq-ph"><div class="pc">${A.hostq?`<div class="ph"><img src="${A.hostq}" alt="Portrait of YBhg. Dato’ Ir. Hasmarizal bin Hassan" width="520" height="651"></div>`:''}</div></div></section>
  <div class="cards" style="margin-top:44px">${cards.map(([a,i,t,d,l,p])=>`<article class="card"><div class="ph" style="background-image:url('${A[a]||A.programme}')${A[a]?'':';background-position:85% 50%'}" role="img" aria-label="${t}"></div><div class="bd"><h3>${ic(i,1.7)}${t}</h3><p>${d}</p><a class="more" href="#${p}" target="_self" data-go="${p}">${l} ${arr}</a></div></article>`).join('')}</div>
  <div class="vf">
  <div class="venue"><div class="img" style="background-image:url('${A.programme}')"></div><div class="t"><div class="k">${ic('pin',2)}Venue</div><h2>Leo Moggie Convention Centre (LMCC)</h2><p style="margin:0 0 12px">TNB Platinum Campus, Bangsar, Kuala Lumpur. Main Hall and Hall 1 host the parallel tracks.</p><a class="more" href="#venue" target="_self" data-go="venue">View venue details ${arr}</a></div></div>
